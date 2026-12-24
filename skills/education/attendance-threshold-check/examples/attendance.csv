@@ -1,0 +1,13 @@
+student,date,status
+Ada,2026-09-01,present
+Ada,2026-09-08,absent
+Ada,2026-09-15,present
+Ada,2026-09-22,excused
+Ada,2026-09-29,present
+Bob,2026-09-01,present
+Bob,2026-09-08,present
+Bob,2026-09-15,absent
+Bob,2026-09-22,present
+Cy,2026-09-01,absent
+Cy,2026-09-08,absent
+Cy,2026-09-15,present

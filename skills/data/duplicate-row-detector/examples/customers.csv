@@ -1,0 +1,6 @@
+id,email,name,plan
+1,ada@example.com,Ada Lovelace,pro
+2,  Ada@Example.com ,Ada Lovelace,pro
+3,bob@example.com,Bob Stone,basic
+4,bob@example.com,Bob Stone,basic
+4,bob@example.com,Bob Stone,basic

@@ -1,0 +1,6 @@
+name,length_cm,width_cm,height_cm,weight_kg,quantity
+books,30,20,25,8,3
+lamp,20,20,40,2,1
+kitchen-crate,45,35,35,14,1
+monitor,60,10,45,5,1
+fridge,70,70,180,60,1
