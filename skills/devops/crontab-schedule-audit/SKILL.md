@@ -1,85 +1,124 @@
 ---
 name: crontab-schedule-audit
-description: Use when a crontab needs a check for jobs that fire too often, collide, or only run at boot.
+description: Use when a crontab must be reviewed before a migration, handover or schedule change - finds jobs that fire too often, never fire, share a schedule, run on weekends or outside allowed hours, or break on an unescaped percent sign.
 ---
 
 # Crontab Schedule Audit
 
-Reads a crontab file, expands the five schedule fields, counts runs per day per
-job, and flags anything exceeding a threshold, any two jobs on the exact same
-schedule, unknown macros, and `@reboot` entries. It reads text only: it does not
-apply the crontab, resolve the environment, or check the commands exist.
+Reads a crontab as text, expands every schedule over a full 28-year calendar cycle and
+reports what each job will really do. The result does not depend on today's date. It
+does not apply the crontab or check that the commands exist.
+
+Three cron rules are easy to misread, and this skill exists for them:
+
+- `0 9 13 * 5` is **not** Friday the 13th. When day-of-month and day-of-week are both
+  restricted, cron runs the job when *either* matches: every 13th and every Friday.
+- An unescaped `%` in the command ends the command; the rest becomes its standard input.
+  `date +%F` works in a shell and breaks in a crontab.
+- `*/45` in the minute field fires at :00 and :45, so runs are 45 and then 15 minutes
+  apart. Steps restart at every hour.
 
 ## When to use
 
-- Reviewing a server's crontab after a migration or before handing it over.
-- Finding why a job overloads a small box — a `*/1` minute job is 1,440 runs.
-- Spotting two jobs that always collide at the same minute.
-- Auditing `@reboot` entries because they never run on a schedule and can be
-  missed after a reboot.
+- Reviewing a server's crontab before a migration, or before handing it over.
+- Finding the job that wakes the on-call at 03:00 on a Sunday.
+- Enforcing "nothing more often than every 15 minutes" on a shared box.
+- Finding two jobs that always start in the same minute, or one that never starts.
 
-Not for: systemd timers (parse those separately), chained execution, or
-For weekend/off-hours/outside-a-window checks use `cron-window-audit`; this skill only looks at
-how often each entry fires, which entries share a minute, and `@reboot` lines.
-checking whether commands succeed. For very large crontabs, aggregate `* * * * *`
-loops by reading the per-entry `per_day`.
+Not for: systemd timers, Quartz or cloud schedulers (different field counts and rules),
+job duration and overlap (a crontab does not record how long a job takes), or time zone
+conversion.
 
 ## Inputs
 
-- Path to a crontab-style text file (`crontab -l > crontab.txt`).
-- `--max-per-day` threshold (default 96, i.e. every 15 minutes).
-- Optional `--json`.
+- A user crontab file (`crontab -l > crontab.txt`), or `-` to read stdin.
+- `--max-per-day N`: flag jobs with more runs than this on a day they run (default 96).
+- `--min-interval MIN`: flag jobs with two runs closer together than this.
+- `--weekend`: flag jobs that can run on a Saturday or Sunday.
+- `--hours HH-HH`: allowed start hours, end exclusive (`9-17` rejects 17:00). `22-6`
+  wraps midnight.
+- `--json` for machine output.
 
 ## Steps
 
-1. Dump the crontab to a file and pass it in.
-2. Read the `entries` and `flagged` counts; entries with `MAILTO`, `PATH`,
-   `SHELL` assignments are skipped.
-3. For each flagged job, note the two problem kinds: `fires Nx/day` (throughput)
-   and `duplicate schedule` (collision). Adjust `--max-per-day` for the box.
-4. Replace `@reboot` jobs with a proper schedule or a supervised unit — they
-   are flagged because they are invisible to schedule audits.
-5. Fix the source crontab, reload cron, and re-run until `flagged 0`.
+1. Export the crontab: `crontab -l > crontab.txt`.
+2. Run the audit with no policy flags. Everything it reports is worth reading.
+3. Fix in this order: `never runs`, `bad field` and `unescaped %` (the job is broken
+   today), then `EITHER matches` (the job runs on days nobody expects), then frequency
+   and `same schedule`.
+4. If there is a policy, run again with `--weekend`, `--hours` or `--min-interval`. These
+   flags list matches, not mistakes: a nightly backup is supposed to be outside 9-17.
+5. For jobs that share a schedule, move one by a few minutes if both load the machine.
+6. Install the corrected file with `crontab crontab.txt`, then audit `crontab -l` again.
 
 ## Expected output
 
-A summary with entry and flagged counts, then each flagged line indented with
-its problems. Exit code 1 if anything is flagged, 0 if clean.
+Entry and flagged counts, then each flagged line with its line number and problems. Exit
+status 0 when nothing is flagged, 1 when something is, 2 on bad input.
 
 ## Worked example
 
 ```bash
 $ python3 scripts/cron_audit.py examples/crontab.txt
 Crontab audit (examples/crontab.txt)
-entries   5
-flagged   3
-  ! */5 * * * * /usr/local/bin/queue-drain
+entries   8
+flagged   6
+  ! line 3: */5 * * * * /usr/local/bin/queue-drain
       fires 288x/day (> 96)
-  ! */5 * * * * /usr/local/bin/sync-metrics
+  ! line 4: */5 * * * * /usr/local/bin/sync-metrics
       fires 288x/day (> 96)
-      duplicate schedule (another job at the same time)
-  ! @reboot /usr/local/bin/warm-cache
+      same schedule as line 3
+  ! line 7: @reboot /usr/local/bin/warm-cache
       runs only at boot, not on a schedule
+  ! line 8: 0 9 13 * 5 /usr/local/bin/friday-13th-report
+      day-of-month and day-of-week both set: cron runs when EITHER matches
+  ! line 9: 0 0 30 2 * /usr/local/bin/feb-cleanup
+      never runs: no such date
+  ! line 10: 30 10 * * mon-fri tar czf /backup/etc-$(date +%F).tgz /etc
+      unescaped % in command: cron cuts the command there, write \%
+$ echo $?
+1
 ```
 
-`queue-drain` and `sync-metrics` both run every 5 minutes (288 runs/day, over
-the 96 default) and collide at the same minute; the nightly backup and `@daily`
-prune are clean.
+`queue-drain` runs 24 x 12 = 288 times a day. The "Friday 13th" report really runs about
+five or six times a month. The `/etc` archive never gets a correct name: cron passes the
+shell `tar czf /backup/etc-$(date +`, which is a syntax error. The nightly backup and
+`@daily` prune are clean.
+
+With a business-hours policy, `examples/office.txt` shows which jobs break it:
+
+```bash
+$ python3 scripts/cron_audit.py examples/office.txt --weekend --hours 9-17 --min-interval 30
+Crontab audit (examples/office.txt)
+entries   4
+flagged   3
+  ! line 2: 0 17 * * 1-5 /opt/close-day.sh
+      runs outside 9-17h (first at 17:00)
+  ! line 3: */45 9-16 * * 1-5 /opt/sync.sh
+      runs 15 min apart (< 30)
+  ! line 4: 0 10 1 * * /opt/invoice.sh
+      runs on a weekend
+```
+
+The weekday 09:00 report passes. `*/45` is caught because of its 15-minute gap.
 
 ## Failure cases
 
-- **Step values above a range** like `15-45/30`: expanded as expected; a step
-  with a bare number (`5/20`) starts at 5 by cron semantics and this tool does
-  the same.
-- **Day-of-month vs day-of-week** semantics: cron fires when *either* matches
-  when both are restricted; the run count here multiplies minute × hour only,
-  so it is an upper bound, not an exact per-month total.
-- **Commands containing `%`** (cron turns `%` into newline) are not checked;
-  quote them in the source crontab.
-- **Macros other than the seven standard ones** report `unknown macro` and are
-  flagged rather than guessed.
-- **Non-cron lines** (e.g. comments with leading whitespace, sourced files)
-  may be reported as malformed entries — remove them before auditing.
+- **Friday the 13th wanted**: cron cannot express it. Use `0 9 13 * *` and test the
+  weekday in the command: `[ "$(date +\%u)" = 5 ] && report`.
+- **`/etc/crontab` and `/etc/cron.d/*`** have a user column before the command. Schedules
+  are still read correctly, but the user name appears as part of the command.
+- **`@reboot`** is always flagged, because it has no schedule to check. Confirm the job is
+  meant to run only at boot, then ignore the line.
+- **Daylight saving time**: jobs between 01:00 and 03:00 local time can be skipped or run
+  twice on change days, depending on the cron implementation. The audit does not flag
+  this; move the job or run cron in UTC.
+- **`CRON_TZ` or a UTC server**: hours are taken as written. Convert the `--hours` window
+  to the server's zone before running.
+- **`5/20` (a step on a single number)** is read as `5-59/20`. Some cron implementations
+  reject it, so write the range out.
+- **`expected 5 schedule fields + command`** on a text line: a comment lost its `#`, or
+  the line is a six-field (seconds) schedule from another scheduler.
 
 ## Verify
 
@@ -87,6 +126,7 @@ prune are clean.
 python3 scripts/cron_audit.py --self-test
 ```
 
-The self-test checks step/range/list expansion, the 288/day flag, duplicate
-schedule detection, `@daily` expansion to one run, and malformed-line reporting.
-Run `--json` and confirm the `flagged` count matches the text output.
+It checks the either-day rule against January 2000 (Fridays 7, 14, 21, 28 plus the 13th),
+seven Feb 29ths in 28 years, `*/45` and midnight-crossing gaps, both Sunday spellings, and
+malformed lines. On the server, compare one flagged job with the real log, for example
+`journalctl -u cron --since yesterday | grep queue-drain | wc -l`.

@@ -27,7 +27,6 @@ NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 # scripts whose positional argument is not a file path (probed with a path they'd accept)
 PROBE_ARGS = {"css-specificity-score": ["--list", "/nonexistent/z.csv"]}  # file is a flag, not positional
 NOT_A_FILE_PROBE = {
-    "dns-mail-audit": "positional = domain name (network lookup)",
     "frame-budget-breakdown": "positional = name=ms formula entries",
     "regex-backtracking-check": "positional = regex patterns",
     "office-metadata-scrubber/scripts/make_example.py": "generator, takes no input",

@@ -1,6 +1,10 @@
+MAILTO=ops@example.com
 # backup jobs
 */5 * * * * /usr/local/bin/queue-drain
 */5 * * * * /usr/local/bin/sync-metrics
 0 3 * * * /usr/local/bin/nightly-backup
 @daily /usr/local/bin/prune-logs
 @reboot /usr/local/bin/warm-cache
+0 9 13 * 5 /usr/local/bin/friday-13th-report
+0 0 30 2 * /usr/local/bin/feb-cleanup
+30 10 * * mon-fri tar czf /backup/etc-$(date +%F).tgz /etc

@@ -7,3 +7,6 @@ services:
     healthcheck: { test: ["CMD-SHELL", "pg_isready"], interval: 30s }
   cache:
     image: redis
+  worker:
+    image: ghcr.io/example/worker
+    healthcheck: { test: ["CMD", "true"], interval: 2m }

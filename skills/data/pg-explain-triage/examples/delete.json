@@ -1,0 +1,85 @@
+[
+  {
+    "Plan": {
+      "Node Type": "ModifyTable",
+      "Operation": "Delete",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Relation Name": "parent",
+      "Alias": "parent",
+      "Startup Cost": 0.28,
+      "Total Cost": 18.53,
+      "Plan Rows": 0,
+      "Plan Width": 0,
+      "Actual Startup Time": 0.250,
+      "Actual Total Time": 0.250,
+      "Actual Rows": 0,
+      "Actual Loops": 1,
+      "Shared Hit Blocks": 604,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0,
+      "Plans": [
+        {
+          "Node Type": "Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "parent_pkey",
+          "Relation Name": "parent",
+          "Alias": "parent",
+          "Startup Cost": 0.28,
+          "Total Cost": 18.53,
+          "Plan Rows": 300,
+          "Plan Width": 6,
+          "Actual Startup Time": 0.017,
+          "Actual Total Time": 0.062,
+          "Actual Rows": 300,
+          "Actual Loops": 1,
+          "Index Cond": "(id <= 300)",
+          "Rows Removed by Index Recheck": 0,
+          "Shared Hit Blocks": 4,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 17,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.194,
+    "Triggers": [
+      {
+        "Trigger Name": "RI_ConstraintTrigger_a_16393",
+        "Constraint Name": "child_pid_fkey",
+        "Relation": "parent",
+        "Time": 701.155,
+        "Calls": 300
+      }
+    ],
+    "Execution Time": 701.525
+  }
+]
