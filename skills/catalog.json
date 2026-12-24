@@ -657,6 +657,15 @@
   "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/devops/log-volume-forecast/SKILL.md"
  },
  {
+  "name": "logrotate-config-audit",
+  "description": "Use when a log keeps growing although logrotate is configured, rotated files have names like app.log.1.gz.1.gz, log lines vanish after rotation, or a new logrotate drop-in needs a review before it ships.",
+  "category": "devops",
+  "category_title": "DevOps",
+  "path": "skills/devops/logrotate-config-audit/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/devops/logrotate-config-audit/SKILL.md"
+ },
+ {
   "name": "nginx-config-lint",
   "description": "Use when an nginx config passes nginx -t but routes wrong — location precedence, proxy_pass URI semantics, add_header inheritance, duplicate server_name.",
   "category": "devops",
@@ -1438,6 +1447,15 @@
   "path": "skills/security/sudoers-rule-audit/SKILL.md",
   "has_script": true,
   "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/security/sudoers-rule-audit/SKILL.md"
+ },
+ {
+  "name": "tls-chain-lint",
+  "description": "Use when a TLS certificate works in a browser but curl, Java or a webhook sender rejects it, a server refuses to start with \"key values mismatch\", or a renewed fullchain.pem must be checked before deployment.",
+  "category": "security",
+  "category_title": "Security",
+  "path": "skills/security/tls-chain-lint/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/security/tls-chain-lint/SKILL.md"
  },
  {
   "name": "api-compatibility-review",
