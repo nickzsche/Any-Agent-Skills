@@ -40,13 +40,14 @@ most frequent tags, and a `fine` or `WARN` verdict.
 ## Worked example
 
 ```bash
-$ python3 scripts/dialogue_tags.py scene.txt
-4 dialogue paragraphs out of 5; 2 (50.0%) use a speech verb
+$ python3 scripts/dialogue_tags.py examples/scene.txt
+5 dialogue paragraphs out of 6; 2 (40.0%) use a speech verb
 most common: asked x1, said x1
 fine - most lines carry no tag
 ```
 
-Half the dialogue lines carry a tag here, under the 70 % threshold. A chapter
+Two of the five dialogue paragraphs carry a tag (40 %), under the 70 %
+threshold; the last line has a quote but no speech verb. A chapter
 that reads `85.0%` would print `WARN` and list the verbs to thin out.
 
 ## Failure cases

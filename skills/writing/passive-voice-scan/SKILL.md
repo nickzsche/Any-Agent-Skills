@@ -42,7 +42,7 @@ where the passive is deliberate (the actor is unknown or unimportant).
 
 ## Expected output
 
-For a three-sentence draft with two passives:
+For a three-sentence draft with two passives (`examples/draft.txt`):
 
 ```
 Sentences: 3
@@ -57,16 +57,10 @@ Exit status: 0 when the share is at or under the threshold (or with `--self-test
 
 ## Worked example
 
-`draft.txt`:
-
-```
-The report was written by the team.
-The server crashed at 03:00.
-Mistakes were made.
-```
+`examples/draft.txt` is a three-line draft; two of its sentences are passive.
 
 ```bash
-$ python3 scripts/passive_scan.py draft.txt
+$ python3 scripts/passive_scan.py examples/draft.txt
 Sentences: 3
 Passive constructions: 2 (66.7% of sentences)
   line 1: "was written" — The report was written by the team.
@@ -76,8 +70,8 @@ $ echo $?
 1
 ```
 
-Rewrite to "The team wrote the report." and "The on-call engineer deployed the bad
-config." and the share drops to 0%, exit 0.
+Rewrite to "The team wrote the report." and "The team made mistakes." and the
+share drops to 0%, exit 0.
 
 ## Failure cases
 

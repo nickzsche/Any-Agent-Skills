@@ -43,19 +43,20 @@ names, and ragged row numbers (1-based, header is row 1).
 ## Worked example
 
 ```bash
-$ printf 'a;b;c\n1;2;3\n4;5;6\n7;8\n' > t.csv
-$ python3 scripts/csv_sniff.py --file t.csv
-encoding       utf-8-sig
+$ python3 scripts/csv_sniff.py --file examples/export.csv
+encoding       utf-8
 delimiter      ;
-quote          '
-columns        3
+quote          "
+columns        4
 data rows      3
-header         a, b, c
-ragged rows    1 (first: [4])
+header         id, name, amount, note
+ragged rows    1 (first: [3])
 ```
 
-The file is semicolon-delimited with three columns; the fourth row (`7;8`)
-is missing a value. Load it with `sep=';'` and fix or skip line 4.
+The file is semicolon-delimited with four columns; the third data row
+(`2;Defter;7.25`, row 3) has no `note` value, so it is one field short. Load
+it with `sep=';'` and either append an empty `;` to that row or read it with
+`on_bad_lines`.
 
 ## Failure cases
 

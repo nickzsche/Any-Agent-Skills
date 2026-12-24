@@ -38,7 +38,7 @@ One line with row, unique, empty and duplicate counts, then a yes/no verdict.
 ## Worked example
 
 ```bash
-$ python3 scripts/pk_candidate.py data.csv --column id
+$ python3 scripts/pk_candidate.py examples/customers.csv --column id
 4 rows | unique 2 | empty 1 | duplicates 1
 usable as primary key: no
 ```

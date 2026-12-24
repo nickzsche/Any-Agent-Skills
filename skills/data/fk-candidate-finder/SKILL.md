@@ -50,14 +50,14 @@ parent key.
 ## Worked example
 
 ```bash
-$ python3 scripts/fk_candidate.py --parent-csv regions.csv --key id --child-csv orders.csv
+$ python3 scripts/fk_candidate.py --parent-csv examples/regions.csv --key id --child-csv examples/orders.csv
 Likely FK column: region_id
   100.0% of its values appear in parent key 'id'
 ```
 
 `orders.csv` has columns `oid`, `region_id`, `note`; only `region_id` is
-fully contained in the region ids, so that is the join. `oid` values (10,
-11, 12) are not region ids and score 0 %.
+fully contained in the region ids, so that is the join. `oid` values (501–506)
+are not region ids and score 0 %; the free-text `note` column scores 0 % too.
 
 ## Failure cases
 

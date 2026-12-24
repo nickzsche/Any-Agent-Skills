@@ -51,8 +51,8 @@ the top three candidates.
 ## Worked example
 
 ```bash
-$ python3 scripts/period_finder.py events.csv
-Events binned        10 events over 217 h
+$ python3 scripts/period_finder.py examples/events.csv
+Events binned        28 events over 318 h
 Best period          24 h (autocorr +1.00)
 Top 3 candidates
     24 h   autocorr +1.000
@@ -60,8 +60,8 @@ Top 3 candidates
     72 h   autocorr +1.000
 ```
 
-Ten daily events produce a perfect score at 24 h and at every multiple; the
-script picks 24. A real log will show 0.6–0.9, and the 48 h score will be
+Twenty-eight events at 09:00 and 14:00 on fourteen days produce a perfect
+score at 24 h and at every multiple; the script picks 24. A real log will show 0.6–0.9, and the 48 h score will be
 slightly lower than 24 h because of daily noise.
 
 ## Failure cases

@@ -39,14 +39,14 @@ Value count, type, max decimal scale, unparseable count, and the min..max range.
 ## Worked example
 
 ```bash
-$ python3 scripts/numeric_scale.py values.txt
-3 values | type float | max scale 2 | unparseable 1
-range 1 .. 3
+$ python3 scripts/numeric_scale.py examples/amounts.txt
+5 values | type float | max scale 2 | unparseable 1
+range 0.05 .. 100
 ```
 
-Three of four lines parsed as numbers, one has two decimals, so the column is a
-float with scale 2 — a DECIMAL column in a typed schema. One line failed to
-parse and needs a look.
+Five of six lines parsed as numbers; two of them carry two decimals, so the
+column is a float with scale 2 — a DECIMAL(p, 2) in a typed schema. The line
+`abc` failed to parse and needs a look before loading.
 
 ## Failure cases
 

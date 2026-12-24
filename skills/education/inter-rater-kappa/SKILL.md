@@ -47,20 +47,21 @@ Number of items, raw agreement, kappa and the confusion matrix.
 ## Worked example
 
 ```bash
-$ python3 scripts/kappa.py --rater-a a.txt --rater-b b.txt
-Items rated       4
-Raw agreement     75.0%
-Cohen's kappa     0.500
+$ python3 scripts/kappa.py --rater-a examples/rater_a.txt --rater-b examples/rater_b.txt
+Items rated       10
+Raw agreement     70.0%
+Cohen's kappa     0.400
 Confusion matrix (rows = rater A, cols = rater B)
             no     yes
-    no       2       0
-   yes       1       1
+    no       4       1
+   yes       2       3
 ```
 
-Raw agreement of 75 % sounds acceptable, but kappa 0.50 is only moderate:
-both raters said "no" to two items and the disagreement is one item A called
-"yes". With so few items the estimate is rough; rate at least 30 items
-before drawing conclusions.
+Raw agreement of 70 % sounds acceptable, but kappa 0.40 is only at the top
+of the fair band: the raters agree on four "no" and three "yes" items and
+split the remaining three (two where only A says "yes", one where only B
+does). With so few items the estimate is rough; rate at least 30 items before
+drawing conclusions.
 
 ## Failure cases
 

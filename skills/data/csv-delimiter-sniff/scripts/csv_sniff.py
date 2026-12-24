@@ -9,15 +9,18 @@ from __future__ import annotations
 
 import argparse
 import csv
-import io
 import json
+import io
+import re
 from pathlib import Path
 
 CANDIDATES = [",", ";", "\t", "|"]
 
 
 def _decode(raw: bytes) -> tuple[str, str]:
-    for enc in ("utf-8-sig", "utf-8", "cp1252", "latin-1"):
+    if raw.startswith(b"\xef\xbb\xbf"):
+        return raw.decode("utf-8-sig"), "utf-8-sig"
+    for enc in ("utf-8", "cp1252", "latin-1"):
         try:
             return raw.decode(enc), enc
         except UnicodeDecodeError:
@@ -43,7 +46,10 @@ def sniff(text: str) -> dict:
     if best is None:
         raise ValueError("no delimiter found: file may be single-column or fixed-width")
     delim = best[1]
-    quote = '"' if '"' in sample[0] else "'"
+    # quote char: the one that actually wraps fields in the sample, not just any occurrence
+    quote = '"' if any(re.search(rf'["\'].*{re.escape(delim)}.*["\']', ln) for ln in sample) else "'"
+    if quote == "'" and not any("'" in ln for ln in sample):
+        quote = '"'
     rows = list(csv.reader(io.StringIO("\n".join(lines)), delimiter=delim, quotechar=quote))
     header = rows[0]
     width = len(header)
@@ -72,6 +78,10 @@ def main() -> int:
         assert r["delimiter"] == ";" and r["columns"] == 3 and r["rows"] == 2, r
         tab = "x\ty\n1\t2\n"
         assert sniff(tab)["delimiter"] == "TAB", sniff(tab)
+        # a quoted field containing the delimiter must not inflate the column count
+        quoted = sniff('a;b;c\n1;"x;y";2\n')
+        assert quoted["columns"] == 3 and quoted["quote"] == '"' and quoted["ragged_count"] == 0, quoted
+        assert _decode(b"a;b\n") [1] == "utf-8" and _decode(b"\xef\xbb\xbfa;b\n")[1] == "utf-8-sig"
         ragged = sniff("a,b,c\n1,2\n")
         assert ragged["ragged_rows"] == [2] and ragged["ragged_count"] == 1, ragged  # 1-based, header is row 1
         try:

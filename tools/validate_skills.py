@@ -8,7 +8,7 @@ Checks:
   - YAML frontmatter has non-empty `name` and `description`
   - `name` equals the folder name; lowercase, hyphenated
   - description starts with "Use when" (self-contained trigger)
-  - every scripts/<file> mentioned in SKILL.md exists
+  - every scripts/<file> and examples/<file> mentioned in SKILL.md exists
   - no obvious secrets
 """
 from __future__ import annotations
@@ -81,7 +81,11 @@ def check_skill(md: Path) -> list[str]:
         if required.lower() not in body.lower():
             errs.append(f"{rel}: body missing section matching '{required}'")
 
-    for ref in set(re.findall(r"scripts/[\w.\-/]+", text)):
+    # skip globs and files a documented command writes (`wrote examples/x`)
+    refs = set(re.findall(r"(?:scripts|examples)/[\w.\-/]+", text))
+    refs = {r for r in refs if "*" not in r and re.search(r"\.\w+$", r)
+            and f"wrote {r}" not in text}
+    for ref in refs:
         if not (md.parent / ref).exists():
             errs.append(f"{rel}: referenced {ref} does not exist")
 
