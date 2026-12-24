@@ -1,0 +1,6 @@
+# name,nominal,tol
+name,nominal,tol
+plate,10,0.1
+bracket,20,0.2
+spacer,5,0.05
+coating,3,0.3

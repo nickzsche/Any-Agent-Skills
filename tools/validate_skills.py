@@ -76,7 +76,7 @@ def check_skill(md: Path) -> list[str]:
     elif not desc.startswith("Use when"):
         errs.append(f"{rel}: description must start with 'Use when'")
 
-    body = text.split("\n---", 2)[-1]
+    body = text[text.find("\n---", 4) + 4:]  # everything after the frontmatter block
     for required in ("When to use", "Steps", "Worked example", "Failure", "Verify"):
         if required.lower() not in body.lower():
             errs.append(f"{rel}: body missing section matching '{required}'")
