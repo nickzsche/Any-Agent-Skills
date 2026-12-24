@@ -891,6 +891,15 @@
   "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/engineering/cut-list-planner/SKILL.md"
  },
  {
+  "name": "drill-gerber-registration-check",
+  "description": "Use when a PCB order package (Gerber and Excellon drill files) must be checked before fabrication, when the drill holes appear scaled, shifted or off the pads in a viewer, or when a board house reports a drill format, missing hole or annular ring problem.",
+  "category": "engineering",
+  "category_title": "Engineering",
+  "path": "skills/engineering/drill-gerber-registration-check/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/engineering/drill-gerber-registration-check/SKILL.md"
+ },
+ {
   "name": "gear-ratio-speed",
   "description": "Use when a gear train's ratio, output speed, or torque multiplier needs calculating.",
   "category": "engineering",
@@ -1546,6 +1555,15 @@
   "path": "skills/software/http-cache-freshness/SKILL.md",
   "has_script": true,
   "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/http-cache-freshness/SKILL.md"
+ },
+ {
+  "name": "ics-recurrence-audit",
+  "description": "Use when an .ics calendar file or invitation shows events at the wrong time, on the wrong days, one day short, or twice, when a cancelled or moved occurrence still appears, or before you publish a generated calendar feed.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/ics-recurrence-audit/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/ics-recurrence-audit/SKILL.md"
  },
  {
   "name": "import-cycle-detector",
