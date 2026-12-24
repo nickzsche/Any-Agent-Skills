@@ -65,7 +65,7 @@ Script:
 ```
 
 Three edits out of a seven-character maximum gives 1 − 3/7 = 57.1%. Compare
-`"Istanbul"` and `"Instanbul"`: distance 1, similarity 87.5% — a clear typo match.
+`"Istanbul"` and `"Instanbul"`: distance 1, similarity 88.9% — a clear typo match.
 
 ## Failure cases
 
