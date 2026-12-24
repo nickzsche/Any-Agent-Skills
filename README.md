@@ -40,6 +40,7 @@ Three batches produce 12 torches and consume 3 coal and 3 sticks. One log yields
 
 Choose a category to see its folders or a skill to open its instructions. To reuse a skill in another project, copy its **entire folder** so relative paths to scripts and examples still work. Run its commands from that folder unless the guide specifies another directory.
 
+<!-- catalog:start -->
 | Category | Count | Skills |
 | --- | ---: | --- |
 | [3D art](skills/3d-art/) | 4 | [gltf primitive budget](skills/3d-art/gltf-primitive-budget/SKILL.md) · [obj mesh sanity](skills/3d-art/obj-mesh-sanity/SKILL.md) · [stl watertight check](skills/3d-art/stl-watertight-check/SKILL.md) · [texture texel density](skills/3d-art/texture-texel-density/SKILL.md) |
@@ -54,6 +55,7 @@ Choose a category to see its folders or a skill to open its instructions. To reu
 | [Security](skills/security/) | 6 | [email auth record check](skills/security/email-auth-record-check/SKILL.md) · [hash algorithm audit](skills/security/hash-algorithm-audit/SKILL.md) · [permission bit audit](skills/security/permission-bit-audit/SKILL.md) · [secret rotation runbook](skills/security/secret-rotation-runbook/SKILL.md) · [security header check](skills/security/security-header-check/SKILL.md) · [ssh key inventory](skills/security/ssh-key-inventory/SKILL.md) |
 | [Software](skills/software/) | 14 | [api compatibility review](skills/software/api-compatibility-review/SKILL.md) · [commit message lint](skills/software/commit-message-lint/SKILL.md) · [dependency upgrade triage](skills/software/dependency-upgrade-triage/SKILL.md) · [env var audit](skills/software/env-var-audit/SKILL.md) · [feature flag inventory](skills/software/feature-flag-inventory/SKILL.md) · [import cycle detector](skills/software/import-cycle-detector/SKILL.md) · [junit flaky detector](skills/software/junit-flaky-detector/SKILL.md) · [license header audit](skills/software/license-header-audit/SKILL.md) · [migration rollback plan](skills/software/migration-rollback-plan/SKILL.md) · [regex backtracking check](skills/software/regex-backtracking-check/SKILL.md) · [semver bump suggest](skills/software/semver-bump-suggest/SKILL.md) · [stack trace fingerprint](skills/software/stack-trace-fingerprint/SKILL.md) · [todo age report](skills/software/todo-age-report/SKILL.md) · [webhook signature verify](skills/software/webhook-signature-verify/SKILL.md) |
 | [Writing](skills/writing/) | 8 | [acronym first use](skills/writing/acronym-first-use/SKILL.md) · [changelog from commits](skills/writing/changelog-from-commits/SKILL.md) · [docs tone profile](skills/writing/docs-tone-profile/SKILL.md) · [readability grade check](skills/writing/readability-grade-check/SKILL.md) · [sentence clarity scan](skills/writing/sentence-clarity-scan/SKILL.md) · [talk time budget](skills/writing/talk-time-budget/SKILL.md) · [weasel word scan](skills/writing/weasel-word-scan/SKILL.md) · [word budget per section](skills/writing/word-budget-per-section/SKILL.md) |
+<!-- catalog:end -->
 
 ## Add a skill
 
