@@ -1,0 +1,39 @@
+2026-03-01 10:00:01 ERROR request failed
+Traceback (most recent call last):
+  File "/srv/app/api.py", line 88, in get_user
+    return DB.load(uid)
+  File "/srv/app/db.py", line 41, in load
+    row = conn.execute(sql, params).fetchone()
+  File "/srv/app/pool.py", line 19, in execute
+    raise TimeoutError("pool exhausted after 5s")
+TimeoutError: pool exhausted after 5s
+
+2026-03-01 10:00:04 ERROR request failed
+Traceback (most recent call last):
+  File "/srv/app/api.py", line 88, in get_user
+    return DB.load(uid)
+  File "/srv/app/db.py", line 41, in load
+    row = conn.execute(sql, params).fetchone()
+  File "/srv/app/pool.py", line 19, in execute
+    raise TimeoutError("pool exhausted after 5s")
+TimeoutError: pool exhausted after 5s
+
+2026-03-01 10:01:12 ERROR job failed
+Traceback (most recent call last):
+  File "/srv/app/worker.py", line 12, in run_job
+    parse(payload)
+  File "/srv/app/parse.py", line 7, in parse
+    return json.loads(payload)
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+ValueError: Expecting value: line 1 column 1 (char 0)
+
+2026-03-01 10:02:40 ERROR job failed
+Traceback (most recent call last):
+  File "/srv/app/worker.py", line 12, in run_job
+    parse(payload)
+  File "/srv/app/parse.py", line 7, in parse
+    return json.loads(payload)
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+ValueError: Expecting value: line 1 column 1 (char 0)
