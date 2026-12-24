@@ -1,0 +1,9 @@
+services:
+  web:
+    image: nginx
+    healthcheck: { test: ["CMD", "curl", "-f", "http://localhost"], interval: 30s }
+  db:
+    image: postgres:16
+    healthcheck: { test: ["CMD-SHELL", "pg_isready"], interval: 30s }
+  cache:
+    image: redis
