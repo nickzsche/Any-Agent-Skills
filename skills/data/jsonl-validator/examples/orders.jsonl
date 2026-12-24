@@ -1,0 +1,4 @@
+{"id": 1, "email": "ada@example.com", "total": 42.5}
+{"id": 2, "email": "bob@example.com", "total": 18.0, "coupon": "WELCOME"}
+{"id": 3, "email": "carol@example.com" "total": 9.0}
+{"id": 4, "email": "dan@example.com", "total": 61.2}
