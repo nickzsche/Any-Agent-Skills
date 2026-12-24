@@ -1,0 +1,19 @@
+Host web-prod
+  HostName 203.0.113.10
+  User deploy
+  Port 22
+  IdentityFile ~/.ssh/web_prod
+
+Host web-prod
+  HostName 203.0.113.11
+
+Host *
+  ServerAliveInterval 60
+
+Host db
+  HostName 10.0.0.5
+  Port 70000
+  ProxyJump bastion
+
+Host app-*
+  HostName 10.0.0.9

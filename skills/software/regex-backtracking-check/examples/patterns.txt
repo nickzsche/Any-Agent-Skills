@@ -1,0 +1,5 @@
+# user-supplied validation patterns
+email: ^\w+@\w+\.\w+$
+slug: ^[a-z0-9-]+$
+title: (a+)+$
+sorted: \w+\w+$
