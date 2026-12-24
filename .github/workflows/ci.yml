@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate skills and catalog
+        run: |
+          python3 tools/validate_skills.py
+          python3 tools/build_catalog.py --check
+      - name: Script self-tests
+        run: |
+          fail=0
+          for s in skills/*/*/scripts/*.py; do
+            ( cd "$(dirname "$(dirname "$s")")" && python3 "scripts/$(basename "$s")" --self-test >/dev/null 2>&1 ) || { echo "FAIL $s"; fail=1; }
+          done
+          exit $fail
+      - name: Documented examples match real output
+        run: python3 tools/check_examples.py

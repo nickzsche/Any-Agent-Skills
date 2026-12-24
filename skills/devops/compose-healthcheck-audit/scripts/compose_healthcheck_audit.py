@@ -2,34 +2,32 @@
 """Audit a docker-compose file for missing or weak healthchecks.
 
 Usage:
-  python3 compose_healthcheck_audit.py compose.yaml
+  docker compose config --format json > compose.json
+  python3 compose_healthcheck_audit.py compose.json
   python3 compose_healthcheck_audit.py --self-test
 
-Reads a compose file (YAML) and prints one line per service: OK, MISSING, or a reason
-(start_period missing for slow starters, interval too long, curl not installed in the image).
+Reads the resolved compose file as JSON (stdlib has no YAML parser, and resolving also
+applies anchors, extends, overrides and .env) and prints one line per service: OK, MISSING,
+or a reason (no start_period for slow starters, interval over 60 s, wget in the test).
 Exit 0 when every service is OK, 1 when any service is flagged, 2 on bad input.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
-
-try:
-    import yaml
-except ModuleNotFoundError:  # pragma: no cover
-    yaml = None
 
 SLOW_START_HINTS = ("java", "postgres", "mysql", "mariadb", "mongo", "elastic", "rabbitmq", "keycloak")
 
 
-def load(path: Path) -> dict:
-    text = path.read_text(encoding="utf-8")
-    if yaml is not None:
-        return yaml.safe_load(text) or {}
-    # Minimal fallback: JSON compose files are valid compose files too.
-    return json.loads(text)
+UNITS = {"h": 3600, "m": 60, "s": 1, "ms": 0.001, "us": 0.000001}
+
+
+def seconds(duration: str) -> float:
+    """Compose duration: '90s', '1m30s', '2m0s', '500ms'."""
+    return sum(float(n) * UNITS[u] for n, u in re.findall(r"([\d.]+)(ms|us|h|m|s)", duration))
 
 
 def audit(compose: dict) -> list[tuple[str, str]]:
@@ -40,16 +38,21 @@ def audit(compose: dict) -> list[tuple[str, str]]:
             out.append((name, "MISSING: no healthcheck"))
             continue
         test = hc.get("test")
+        if test in ("NONE", ["NONE"]):
+            out.append((name, "MISSING: healthcheck disabled with NONE"))
+            continue
         if not test:
             out.append((name, "MISSING: healthcheck without test"))
             continue
         problems = []
+        image = str(svc.get("image", "")).lower()  # not the whole service: a DATABASE_URL is not a slow image
         interval = str(hc.get("interval", ""))
-        if interval.endswith("s") and interval[:-1].isdigit() and int(interval[:-1]) > 60:
+        if seconds(interval) > 60:
             problems.append(f"interval {interval} > 60s")
-        if "start_period" not in hc and any(h in json.dumps(svc).lower() for h in SLOW_START_HINTS):
+        if "start_period" not in hc and any(h in image for h in SLOW_START_HINTS):
             problems.append("no start_period for a slow-starting image")
-        if isinstance(test, str) and test.startswith("CMD-SHELL") and "wget" in test and "busybox" not in json.dumps(svc).lower():
+        command = test if isinstance(test, str) else " ".join(test)
+        if "wget" in command and not any(b in image for b in ("busybox", "alpine")):
             problems.append("test uses wget; confirm the image has it")
         out.append((name, "; ".join(problems) if problems else "OK"))
     return out
@@ -68,9 +71,12 @@ def main() -> int:
         print(f"error: {args.compose}: No such file or directory", file=sys.stderr)
         return 2
     try:
-        data = load(args.compose)
-    except Exception as e:
-        print(f"error: could not parse {args.compose}: {e}", file=sys.stderr)
+        data = json.loads(args.compose.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError
+    except ValueError:
+        print(f"error: {args.compose}: not JSON, run: docker compose config --format json > compose.json",
+              file=sys.stderr)
         return 2
     rows = audit(data)
     if not rows:
@@ -100,6 +106,20 @@ def self_test() -> int:
     assert rows["cache"] == "MISSING: no healthcheck", rows
     assert "interval" in rows["slow"], rows
     assert rows["off"].startswith("MISSING"), rows
+    # docker compose config prints 2m as "2m0s"; 1m0s is exactly the limit and passes
+    assert (seconds("2m0s"), seconds("1m30s"), seconds("1h"), seconds("500ms")) == (120, 90, 3600, 0.5)
+
+    def one(**svc) -> str:
+        return audit({"services": {"x": svc}})[0][1]
+
+    ok = {"test": ["CMD", "true"], "interval": "1m0s"}
+    assert one(image="app", healthcheck=ok) == "OK"
+    assert one(image="app", healthcheck={**ok, "interval": "2m0s"}) == "interval 2m0s > 60s"
+    # talking to postgres does not make the app a postgres image
+    assert one(image="app", environment={"DATABASE_URL": "postgres://db"}, healthcheck=ok) == "OK"
+    assert one(image="app", healthcheck={"test": ["NONE"]}).startswith("MISSING")
+    assert "wget" in one(image="app", healthcheck={"test": ["CMD-SHELL", "wget -q localhost"]})
+    assert one(image="nginx:alpine", healthcheck={"test": ["CMD-SHELL", "wget -q localhost"]}) == "OK"
     print("self-test OK")
     return 0
 

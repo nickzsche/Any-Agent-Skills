@@ -1,0 +1,66 @@
+{
+  "name": "shop",
+  "networks": {
+    "default": {
+      "name": "shop_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "cache": {
+      "command": null,
+      "entrypoint": null,
+      "image": "redis",
+      "networks": {
+        "default": null
+      }
+    },
+    "db": {
+      "command": null,
+      "entrypoint": null,
+      "image": "postgres:16",
+      "networks": {
+        "default": null
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready"
+        ],
+        "interval": "30s"
+      }
+    },
+    "web": {
+      "command": null,
+      "entrypoint": null,
+      "image": "nginx",
+      "networks": {
+        "default": null
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "curl",
+          "-f",
+          "http://localhost"
+        ],
+        "interval": "30s"
+      }
+    },
+    "worker": {
+      "command": null,
+      "entrypoint": null,
+      "image": "ghcr.io/example/worker",
+      "networks": {
+        "default": null
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "true"
+        ],
+        "interval": "2m0s"
+      }
+    }
+  }
+}
