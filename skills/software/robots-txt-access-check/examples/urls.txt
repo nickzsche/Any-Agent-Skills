@@ -1,0 +1,3 @@
+https://shop.example/account/orders
+https://shop.example/shop/public/tea
+https://shop.example/files/price.pdf?v=2

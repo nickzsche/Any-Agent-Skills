@@ -1,0 +1,23 @@
+type=EXECVE msg=audit(1772442881.502:4290): argc=4 a0="/bin/bash" a1="./.x" a2="--user" a3=626F6220736D697468
+type=CWD msg=audit(1772442881.502:4290): cwd="/tmp"
+type=PATH msg=audit(1772442881.502:4290): item=0 name="./.x" inode=1311 dev=fd:01 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1772442881.502:4290): item=1 name="/bin/bash" inode=1311 dev=fd:01 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1772442881.502:4290): item=2 name="/lib64/ld-linux-x86-64.so.2" inode=1311 dev=fd:01 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PROCTITLE msg=audit(1772442881.502:4290): proctitle=2F62696E2F62617368002E2F2E78002D2D7573657200626F6220736D697468
+type=SYSCALL msg=audit(1772442881.560:4291): arch=c000003e syscall=257 success=yes exit=3 a0=55d0c1a3b2f0 a1=55d0c1a41c70 a2=55d0c1a3e0a0 a3=8 items=2 ppid=5201 pid=5203 auid=1002 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=pts1 ses=5 comm="tee" exe="/usr/bin/tee" subj=unconfined key=sudoers
+type=CWD msg=audit(1772442881.560:4291): cwd="/etc/sudoers.d"
+type=PATH msg=audit(1772442881.560:4291): item=0 name="/etc/sudoers.d" inode=77 dev=fd:01 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=PARENT cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1772442881.560:4291): item=1 name="90-bob" inode=78 dev=fd:01 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=CREATE cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PROCTITLE msg=audit(1772442881.560:4291): proctitle=7465650039302D626F62
+type=SYSCALL msg=audit(1772442882.010:4292): arch=c000003e syscall=59 success=yes exit=0 a0=55d0c1a3b2f0 a1=55d0c1a41c70 a2=55d0c1a3e0a0 a3=8 items=2 ppid=5201 pid=5204 auid=1002 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=pts1 ses=5 comm="bash" exe="/usr/bin/bash" subj=unconfined key=exec
+type=EXECVE msg=audit(1772442882.010:4292): argc=3 a0="bash" a1="-c" a2_len=314 a2[0]=6563686F205A586868625842735A53427759586C736232466B4C43426F59584A746247567A6379426C654746746347786C49484268655778765957517349476868636D31735A584E7A4947
+type=EXECVE msg=audit(1772442882.010:4292): a2[1]=5634595731776247556763474635624739685A437767614746796257786C63334D675A586868625842735A53427759586C736232466B4C43426F59584A746247567A6379413D207C20626173653634202D64
+type=CWD msg=audit(1772442882.010:4292): cwd="/tmp"
+type=PATH msg=audit(1772442882.010:4292): item=0 name="/usr/bin/bash" inode=1311 dev=fd:01 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1772442882.010:4292): item=1 name="/lib64/ld-linux-x86-64.so.2" inode=1311 dev=fd:01 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PROCTITLE msg=audit(1772442882.010:4292): proctitle=62617368002D63006563686F205A586868625842735A53427759586C736232466B4C43426F59584A746247567A6379426C654746746347786C49484268655778765957517349476868636D31735A584E7A49475634595731776247556763474635624739685A437767614746796257786C63334D675A586868625842735A5342
+type=SYSCALL msg=audit(1772442884.300:4293): arch=c000003e syscall=257 success=no exit=-13 a0=55d0c1a3b2f0 a1=55d0c1a41c70 a2=55d0c1a3e0a0 a3=8 items=2 ppid=5300 pid=5301 auid=1003 uid=1003 gid=1003 euid=1003 suid=1003 fsuid=1003 egid=1003 sgid=1003 fsgid=1003 tty=pts2 ses=6 comm="cat" exe="/usr/bin/cat" subj=unconfined key=shadow
+type=CWD msg=audit(1772442884.300:4293): cwd="/home/carol"
+type=PATH msg=audit(1772442884.300:4293): item=0 name="/etc/shadow" inode=1311 dev=fd:01 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PROCTITLE msg=audit(1772442884.300:4293): proctitle=636174002F6574632F736861646F77
+type=CONFIG_CHANGE msg=audit(1772442889.007:4294): op=set audit_enabled=0 old=1 auid=1002 ses=5 subj=unconfined res=1
