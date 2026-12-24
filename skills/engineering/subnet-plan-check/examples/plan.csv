@@ -1,0 +1,5 @@
+name,cidr,vlan
+office-lan,10.0.1.0/24,10
+office-voice,10.0.1.128/25,20
+lab,10.0.2.0/24,30
+lab-b,10.0.2.0/24,30
