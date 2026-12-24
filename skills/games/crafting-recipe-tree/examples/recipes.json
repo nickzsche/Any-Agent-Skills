@@ -1,0 +1,5 @@
+{
+  "planks": {"yield": 4, "ingredients": {"log": 1}},
+  "stick": {"yield": 4, "ingredients": {"planks": 1}},
+  "torch": {"yield": 4, "ingredients": {"stick": 1, "coal": 1}}
+}
