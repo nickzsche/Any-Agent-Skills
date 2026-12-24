@@ -1,0 +1,5 @@
+<testsuite name="test_api">
+  <testcase classname="tests.test_api" name="test_ok"/>
+  <testcase classname="tests.test_api" name="test_checkout_timeout"/>
+  <testcase classname="tests.test_api" name="test_legacy_endpoint"><failure message="expected 200, got 500"/></testcase>
+</testsuite>
