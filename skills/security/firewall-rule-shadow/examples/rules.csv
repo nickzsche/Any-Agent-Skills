@@ -1,0 +1,4 @@
+action,proto,src,dst,port
+allow,tcp,10.0.0.0/8,*,443
+deny,tcp,10.1.0.0/16,*,443
+allow,tcp,10.0.0.0/8,*,8443
