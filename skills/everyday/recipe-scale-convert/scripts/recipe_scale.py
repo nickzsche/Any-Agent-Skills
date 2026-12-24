@@ -17,19 +17,18 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-NUM = re.compile(
-    r"^(?P<qty>\d+\s+\d+/\d+|\d+/\d+|\d+(?:[.,]\d+)?)\s*(?P<rest>.*)$"
-)
+Q = r"\d+\s+\d+/\d+|\d+/\d+|\d+(?:[.,]\d+)?"
+NUM = re.compile(rf"^(?P<qty>{Q})\s*(?P<rest>.*)$")
+# "1-2 tsp", "1 1/2–2 cups": both ends scale, otherwise "-2 tsp" would be left behind
+RANGE = re.compile(rf"^(?P<lo>{Q})\s*[-\u2013]\s*(?P<hi>{Q})\s*(?P<rest>.*)$")
 
 
 def parse_qty(text: str) -> Fraction | None:
-    text = text.strip()
-    if "/" in text and " " in text:
-        whole, frac = text.split(" ", 1)
-        return Fraction(int(whole)) + Fraction(frac)
-    if "/" in text:
-        return Fraction(text)
+    text = " ".join(text.split())
     try:
+        if "/" in text and " " in text:
+            whole, frac = text.split(" ", 1)
+            return Fraction(int(whole)) + Fraction(frac)
         return Fraction(text.replace(",", "."))
     except (ValueError, ZeroDivisionError):
         return None
@@ -47,6 +46,11 @@ def format_qty(value: Fraction) -> str:
 
 
 def scale_line(line: str, factor: Fraction) -> str:
+    r = RANGE.match(line)
+    if r:
+        lo, hi = parse_qty(r.group("lo")), parse_qty(r.group("hi"))
+        if lo is not None and hi is not None:
+            return f"{format_qty(lo * factor)}-{format_qty(hi * factor)} {r.group('rest')}".rstrip()
     m = NUM.match(line)
     if not m:
         return line
@@ -72,6 +76,15 @@ def self_test() -> int:
     out = scale_recipe("1/2 tsp salt\n200 g flour\n", Fraction(2))
     assert out == "1 tsp salt\n400 g flour\n", repr(out)
     assert scale_line("1 1/2 cups milk", Fraction(1, 2)) == "3/4 cups milk"
+    # ranges: both ends scale (hand: 1*3/2 = 1 1/2, 2*3/2 = 3)
+    assert scale_line("1-2 tsp chilli flakes", Fraction(3, 2)) == "1 1/2-3 tsp chilli flakes"
+    assert scale_line("1 1/2\u20132 cups stock", Fraction(2)) == "3-4 cups stock"
+    # 1/3 cup x 1/2 = 1/6 cup (denominator <= 16 stays a fraction)
+    assert scale_line("1/3 cup oil", Fraction(1, 2)) == "1/6 cup oil"
+    # denominators above 16 fall back to 2 decimals: 1/3 x 1/7 = 1/21 = 0.0476 -> 0.05
+    assert scale_line("1/3 cup oil", Fraction(1, 7)) == "0.05 cup oil"
+    # malformed fraction (zero denominator) must not crash; line passes through
+    assert scale_line("1/0 cup oil", Fraction(2)) == "1/0 cup oil"
     print("self-test ok")
     return 0
 
@@ -95,6 +108,9 @@ def main() -> int:
         factor = Fraction(str(args.servings)) / Fraction(str(args.original))
     else:
         print("error: give --factor or both --servings and --from", file=sys.stderr)
+        return 2
+    if factor <= 0:
+        print("error: scale factor must be positive", file=sys.stderr)
         return 2
     text = Path(args.recipe).read_text(encoding="utf-8")
     print(scale_recipe(text, factor), end="")

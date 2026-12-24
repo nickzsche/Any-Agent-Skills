@@ -17,6 +17,8 @@ minimum interval. Also catches schedules that never fire, such as February 30th.
 - Checking that a new `@hourly`-style entry does what you meant.
 
 Not for: `@reboot` and other `@` macros (skipped), seconds-level schedules (cron has
+For same-minute collisions, per-day run load and `@reboot` entries use `crontab-schedule-audit`;
+this skill only answers *when* a job fires (weekends, outside a window, too tight an interval).
 none), time zones (times are taken as the host's local time), or dependencies between
 jobs.
 

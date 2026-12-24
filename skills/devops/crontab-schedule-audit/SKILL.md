@@ -19,6 +19,8 @@ apply the crontab, resolve the environment, or check the commands exist.
   missed after a reboot.
 
 Not for: systemd timers (parse those separately), chained execution, or
+For weekend/off-hours/outside-a-window checks use `cron-window-audit`; this skill only looks at
+how often each entry fires, which entries share a minute, and `@reboot` lines.
 checking whether commands succeed. For very large crontabs, aggregate `* * * * *`
 loops by reading the per-entry `per_day`.
 

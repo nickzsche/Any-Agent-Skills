@@ -17,6 +17,8 @@ not send test mail or check DKIM selectors you have not named.
 - Checking why a client's messages land in spam.
 
 Not for: full deliverability diagnosis (blacklists, DKIM, reverse DNS) or
+To audit SPF/DMARC records you already fetched with `dig` (no network), use `email-auth-record-check`;
+this skill does the live DNS lookups itself.
 monitoring over time — use a dedicated checker for that.
 
 ## Inputs

@@ -18,6 +18,8 @@ combination automatically.
 - Auditing a design token file where each token pairs with a known surface.
 
 Not for: contrast against gradient or image backgrounds (pick the worst-case
+To audit tokens defined in a CSS file (`--text: --bg`), use `color-contrast-tokens`;
+this skill takes literal colours on the command line.
 region), colour-blindness simulation, or choosing harmonious colours.
 
 ## Inputs

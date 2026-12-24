@@ -17,6 +17,8 @@ ratio for each foreground/background pair, and fails loudly on the pairs that do
 - Someone asks "is this grey accessible?" and you need a number, not an opinion.
 
 Not for: gradients, images, transparency over photos, or non-text contrast like borders
+For raw `#hex` foreground/background pairs with no CSS file, use `theme-contrast-matrix`;
+this skill reads tokens out of a stylesheet.
 (those need the 3:1 UI-component rule and manual review).
 
 ## Inputs

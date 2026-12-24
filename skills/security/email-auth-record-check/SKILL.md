@@ -18,6 +18,8 @@ not query DNS, validate DKIM keys, or test live mail delivery.
 - Pre-onboarding due diligence for a client domain.
 
 Not for: verifying DKIM signing (use the provider's selector lookup),
+To fetch A/MX/SPF/DMARC live from DNS first, use `dns-mail-audit`; this skill only audits
+record text you already have.
 BIMI/MTA-STS, or checking DNS propagation. Feed it records you obtained with
 `dig TXT _dmarc.example.com +short` / `dig TXT example.com +short`.
 
