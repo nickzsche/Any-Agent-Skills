@@ -1,0 +1,6 @@
+feat(api)!: drop v1 endpoints
+feat(search): add phrase filter
+fix(upload): handle empty file
+perf: cache user lookups
+docs: update install steps
+chore(deps): bump requests
