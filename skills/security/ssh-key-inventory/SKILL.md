@@ -62,9 +62,11 @@ parsing. Comment-only and blank lines are skipped.
   ssh-rsa 512b SHA256:fJ1STGfJdOzhNkIX7Q++SCrDgtUhR1aOgk3/gP4kdYs authorized_keys:2 -> weak: RSA 512 bits < 2048  [legacy@old-box]
   ssh-ed25519 256b SHA256:ZkAslGjFiUHdGf/WUL8rQvkib4PTvQatUV0OUQSncCA authorized_keys:3 -> duplicate  [alice@example.com]
   ssh-rsa 2048b SHA256:xpw2cnsEb0DfAZM8KzytyMw5obOU4h2SkM4B/1eCAac authorized_keys:4 -> ok  [deploy@ops]
-DUPLICATE SHA256:ZkAslGjFiUHdGf/WUL8rQvkib4PTQatUV0OUQSncCA appears 2x
+DUPLICATE SHA256:ZkAslGjFiUHdGf/WUL8rQvkib4PTvQatUV0OUQSncCA appears 2x
 3 key(s) flagged, 1 duplicate fingerprint(s), 0 file(s) with private keys
 ```
+
+(exit 1)
 
 Exit status: 0 when every key is ok and no private blocks exist, 1 when any key is
 flagged or a private key is found, 2 on missing paths or unreadable files.

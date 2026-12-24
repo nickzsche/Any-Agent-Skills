@@ -50,26 +50,27 @@ binary PLY/STL/glTF need their own parsers.
 ## Expected output
 
 ```
-model.obj
-  vertices      842        faces 1680      triangles 1680
-  bounds        x 0.00..120.00  y 0.00..80.00  z 0.00..24.00
-  size          120.00 x 80.00 x 24.00
-  degenerate    0
-  non-manifold  0
-  boundary      0          (closed solid)
-  duplicate v   0
-  verdict       OK
+examples/closed.obj
+  vertices 8   faces 6   triangles 12
+  bounds x 0.00..1.00  y 0.00..1.00  z 0.00..1.00
+  size 1.00 x 1.00 x 1.00
+  degenerate 0  non-manifold 0  boundary 0  duplicate v 0
+  verdict OK
 ```
+
+(`examples/closed.obj` is a closed cube; any solid mesh prints the same shape of report.)
 
 ## Worked example
 
-`examples/open_face.obj` is a cube missing its top face (8 vertices, 10 triangles):
+`examples/open_face.obj` is a cube missing its top face (8 vertices, 5 quads → 10 triangles):
 
 ```bash
 $ python3 scripts/obj_check.py examples/open_face.obj
-  vertices 8   faces 10   triangles 10
+examples/open_face.obj
+  vertices 8   faces 5   triangles 10
+  bounds x 0.00..1.00  y 0.00..1.00  z 0.00..1.00
   size 1.00 x 1.00 x 1.00
-  boundary 4  non-manifold 0  degenerate 0
+  degenerate 0  non-manifold 0  boundary 4  duplicate v 0
   verdict WARN (open edges: 4, fill the holes or accept as a shell)
 ```
 
@@ -77,11 +78,15 @@ $ python3 scripts/obj_check.py examples/open_face.obj
 
 ```bash
 $ python3 scripts/obj_check.py examples/broken.obj
+examples/broken.obj
   vertices 8   faces 7   triangles 12
-  degenerate 1  non-manifold 3  boundary 4
+  bounds x 0.00..1.00  y 0.00..1.00  z 0.00..1.00
+  size 1.00 x 1.00 x 1.00
+  degenerate 1  non-manifold 3  boundary 4  duplicate v 0
   verdict FAIL
-  (exit 1)
 ```
+
+(exit 1)
 
 ## Failure cases
 

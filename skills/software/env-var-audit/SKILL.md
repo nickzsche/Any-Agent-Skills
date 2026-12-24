@@ -49,11 +49,12 @@ Not for: runtime secret managers, Kubernetes `envFrom` manifests, or resolving v
 A plain-text report (or `--json`):
 
 ```
-VAR                        READS  EXAMPLE  FILES
-DATABASE_URL               3      documented  src/db.py:12, src/cli.py:40
-STRIPE_SECRET_KEY          1      MISSING     src/billing.py:7
-LEGACY_DEBUG_FLAG          0      UNUSED      .env.example:22
+DATABASE_URL                2 reads  documented app.py:3, app.py:8
+STRIPE_SECRET_KEY           1 reads  documented app.py:4
+clean: every env var is documented
 ```
+
+(A clean run against `examples/sample_repo` after step 3; a drift run looks like the worked example below.)
 
 Exit code 0 when everything is documented, 1 when the report has MISSING or UNUSED rows,
 so it can gate a commit if you want it to.
@@ -65,12 +66,19 @@ documents `OLD_TIMEOUT` and misses `DATABASE_URL`:
 
 ```bash
 $ python3 scripts/env_audit.py --root examples/sample_repo --example examples/sample_repo/.env.example
-DATABASE_URL   2 reads   MISSING   app.py:4, app.py:11
-OLD_TIMEOUT    0 reads   UNUSED    .env.example:3
+DATABASE_URL                2 reads  MISSING    app.py:3, app.py:8
+STRIPE_SECRET_KEY           1 reads  MISSING    app.py:4
+OLD_TIMEOUT                 0 reads  UNUSED     .env.example
 ```
 
-Fix: add `DATABASE_URL=postgres://user:pass@localhost:5432/app` (placeholder), delete `OLD_TIMEOUT`.
-Re-run → `clean: every env var is documented`.
+Exit 1. Fix with `--write-example` (adds both placeholders, drops `OLD_TIMEOUT`), re-run:
+
+```bash
+$ python3 scripts/env_audit.py --root examples/sample_repo --example examples/sample_repo/.env.example
+DATABASE_URL                2 reads  documented app.py:3, app.py:8
+STRIPE_SECRET_KEY           1 reads  documented app.py:4
+clean: every env var is documented
+```
 
 ## Failure cases
 
