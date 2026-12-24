@@ -522,6 +522,15 @@
   "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/design/focus-ring-audit/SKILL.md"
  },
  {
+  "name": "font-fallback-metrics",
+  "description": "Use when text jumps while a web font loads (layout shift, CLS from font-display swap), when a fallback @font-face needs size-adjust and ascent-override values, or when a font sits higher or lower on Windows than on a Mac.",
+  "category": "design",
+  "category_title": "Design",
+  "path": "skills/design/font-fallback-metrics/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/design/font-fallback-metrics/SKILL.md"
+ },
+ {
   "name": "image-size-budget",
   "description": "Use when you need to estimate an image's encoded file size from its pixel dimensions, or the maximum resolution that fits a byte budget such as an email attachment, web hero or app-store limit.",
   "category": "design",
@@ -1438,6 +1447,15 @@
   "path": "skills/security/password-policy-score/SKILL.md",
   "has_script": true,
   "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/security/password-policy-score/SKILL.md"
+ },
+ {
+  "name": "pdf-signature-coverage",
+  "description": "Use when a signed PDF must be checked for changes made after signing, when a viewer says \"valid\" but also \"not the whole document\", or when a PDF has several signatures and it matters what each person signed.",
+  "category": "security",
+  "category_title": "Security",
+  "path": "skills/security/pdf-signature-coverage/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/security/pdf-signature-coverage/SKILL.md"
  },
  {
   "name": "permission-bit-audit",
