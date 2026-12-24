@@ -1,0 +1,12 @@
+example.com.		300	IN	TXT	"google-site-verification=abc123"
+example.com.		300	IN	TXT	"v=spf1 a mx include:_spf.mail.example " "include:crm.example ~all"
+example.com.		300	IN	MX	10 mx1.mail.example.
+_dmarc.example.com.	300	IN	CNAME	example.com.dmarc.vendor.example.
+example.com.dmarc.vendor.example. 300 IN TXT	"v=DMARC1; p=reject; sp=none; rua=mailto:dmarc@example.com"
+_spf.mail.example.	300	IN	TXT	"v=spf1 include:_nb1.mail.example include:_nb2.mail.example include:_nb3.mail.example ~all"
+_nb1.mail.example.	300	IN	TXT	"v=spf1 ip4:192.0.2.0/25 ~all"
+_nb2.mail.example.	300	IN	TXT	"v=spf1 ip4:192.0.2.128/25 ~all"
+_nb3.mail.example.	300	IN	TXT	"v=spf1 ip4:198.51.100.0/24 ~all"
+crm.example.		300	IN	TXT	"v=spf1 mx include:s1.crm.example include:s2.crm.example -all"
+s1.crm.example.		300	IN	TXT	"v=spf1 a:out.crm.example -all"
+s2.crm.example.		300	IN	TXT	"v=spf1 ip4:203.0.113.0/24 -all"

@@ -4,6 +4,7 @@
 Usage:
   python3 contrast.py --css theme.css --list
   python3 contrast.py --css theme.css --pairs "--text:--bg,--accent:--bg" [--min 4.5]
+  python3 contrast.py --pairs "#767676:#ffffff,#999:#fff" [--json]     (no CSS file needed)
   python3 contrast.py --self-test
 
 Stdlib only. Alpha channels and color-mix() are reported as unresolved, never guessed.
@@ -12,11 +13,12 @@ from __future__ import annotations
 
 import argparse
 import colorsys
+import json
 import re
 import sys
 from pathlib import Path
 
-DECL = re.compile(r"(--[A-Za-z0-9_-]+)\s*:\s*([^;]+);")
+DECL = re.compile(r"(--[A-Za-z0-9_-]+)\s*:\s*([^;{}]+)")
 HEX = re.compile(r"^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$")
 RGB = re.compile(r"^rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)(?:[ ,/]+([\d.%]+))?\s*\)$")
 HSL = re.compile(r"^hsla?\(\s*([\d.]+)(?:deg)?[ ,]+([\d.]+)%[ ,]+([\d.]+)%")
@@ -61,10 +63,22 @@ def parse_color(value: str):
 
 
 def parse_tokens(css: str) -> dict[str, str]:
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     return {name: val.strip() for name, val in DECL.findall(css)}
 
 
+def redefined(css: str) -> list[str]:
+    """Tokens with more than one value, e.g. in :root and again in a dark theme block."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    values: dict[str, set[str]] = {}
+    for name, val in DECL.findall(css):
+        values.setdefault(name, set()).add(val.strip())
+    return [n for n, v in values.items() if len(v) > 1]
+
+
 def resolve(name: str, tokens: dict[str, str], depth: int = 0):
+    if name.startswith("#"):
+        return parse_color(name)
     if depth > 4 or name not in tokens:
         return ("unresolved", f"{name} not defined")
     value = tokens[name]
@@ -121,11 +135,11 @@ def parse_pairs(spec: str) -> list[tuple[str, str]]:
         if not item:
             continue
         if ":" not in item:
-            raise SystemExit(f"bad pair '{item}', expected --fg:--bg")
+            raise ValueError(f"bad pair '{item}', expected fg:bg")
         fg, bg = item.split(":", 1)
         fg, bg = fg.strip(), bg.strip()
-        fg = fg if fg.startswith("--") else "--" + fg
-        bg = bg if bg.startswith("--") else "--" + bg
+        fg = fg if fg.startswith(("--", "#")) else "--" + fg
+        bg = bg if bg.startswith(("--", "#")) else "--" + bg
         pairs.append((fg, bg))
     return pairs
 
@@ -136,19 +150,27 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--pairs", default="")
     ap.add_argument("--min", type=float, default=4.5)
+    ap.add_argument("--json", action="store_true")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args(argv)
 
     if args.self_test:
         return self_test()
-    if not args.css:
-        ap.error("--css is required")
-
-    css = Path(args.css).read_text(encoding="utf-8", errors="ignore")
-    tokens = parse_tokens(css)
-    if not tokens:
-        print("no CSS custom properties found", file=sys.stderr)
+    try:
+        pairs = parse_pairs(args.pairs)
+    except ValueError as e:
+        print(f"error: {e}", file=sys.stderr)
         return 2
+    if not args.css and not (pairs and all(c.startswith("#") for p in pairs for c in p)):
+        ap.error("--css is required unless every pair is written as #hex:#hex")
+
+    css = Path(args.css).read_text(encoding="utf-8", errors="ignore") if args.css else ""
+    tokens = parse_tokens(css)
+    if args.css and not tokens:
+        print(f"error: {args.css}: no CSS custom properties found", file=sys.stderr)
+        return 2
+    for name in redefined(css):
+        print(f"warning: {name} has several values, using the last: {tokens[name]}", file=sys.stderr)
 
     if args.list or not args.pairs:
         for name, value in tokens.items():
@@ -158,9 +180,12 @@ def main(argv: list[str]) -> int:
         if not args.pairs:
             return 0
 
-    rows = audit(tokens, parse_pairs(args.pairs), args.min)
-    print(render(rows))
-    return 1 if any(r[4].startswith("FAIL") for r in rows) else 0
+    rows = audit(tokens, pairs, args.min)
+    if args.json:
+        print(json.dumps([dict(zip(("fg", "bg", "ratio", "level", "verdict"), r)) for r in rows], indent=2))
+    else:
+        print(render(rows))
+    return 1 if any(r[4] != "PASS" for r in rows) else 0  # an unchecked pair is not a pass
 
 
 def self_test() -> int:
@@ -187,6 +212,16 @@ def self_test() -> int:
     assert rows[0][2] > 16 and rows[0][4] == "PASS", rows[0]
     assert rows[1][4].startswith("FAIL"), rows[1]
     assert rows[2][4].startswith("SKIP"), rows[2]
+    # inline hex: #777 on #fff is 4.48 (WebAIM contrast checker), a near miss for AA
+    rows = audit({}, parse_pairs("#777:#fff,#595959:#ffffff"), 4.5)
+    assert round(rows[0][2], 2) == 4.48 and rows[0][4].startswith("FAIL"), rows[0]
+    assert rows[1][3] == "AAA", rows[1]
+    assert audit({}, [("#12g45z", "#fff")], 4.5)[0][4].startswith("SKIP")
+    # a dark theme block silently overrides :root; comments do not count
+    themed = ":root{--bg:#fff;--x:#000;} /* --x:#111; */ [data-theme=dark]{--bg:#000;}"
+    assert redefined(themed) == ["--bg"] and parse_tokens(themed)["--x"] == "#000"
+    # minified CSS: the last declaration has no semicolon
+    assert parse_tokens(":root{--a:#fff;--b:#000}") == {"--a": "#fff", "--b": "#000"}
     assert parse_color("hsl(0, 100%, 50%)")[0] > 250  # red
     print("self-test ok")
     return 0

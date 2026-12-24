@@ -24,7 +24,7 @@ quantities in the middle of the line ("salt to taste, 1 pinch" is left unchanged
 ## Inputs
 
 - A plain-text recipe file, one ingredient per line, quantity first:
-  `200 g flour`, `1 1/2 cups milk`, `1/2 tsp salt`, `2 eggs`, `1,5 kg potatoes`.
+  `200 g flour`, `1 1/2 cups milk`, `1/2 tsp salt`, `2 eggs`, `1,5 kg potatoes`, `1-2 tsp cinnamon`.
 - Either a scale `--factor` or the pair `--servings` and `--from`.
 
 ## Steps
@@ -56,6 +56,7 @@ Pancakes (serves 4)
 2 1/4 cups milk
 3 eggs
 3/4 tsp salt
+1 1/2-3 tsp cinnamon
 Butter for the pan
 ```
 
@@ -71,10 +72,12 @@ Pancakes (serves 4)
 2 1/4 cups milk
 3 eggs
 3/4 tsp salt
+1 1/2-3 tsp cinnamon
 Butter for the pan
 ```
 
-200 g × 1.5 = 300 g; 1 1/2 cups × 1.5 = 2 1/4 cups; 1/2 tsp × 1.5 = 3/4 tsp. The
+200 g × 1.5 = 300 g; 1 1/2 cups × 1.5 = 2 1/4 cups; 1/2 tsp × 1.5 = 3/4 tsp; the range
+1-2 tsp becomes 1 1/2-3 tsp (both ends scale). The
 "serves 4" header is text and is not rewritten — update it yourself if you save the file.
 
 ## Failure cases
@@ -83,14 +86,19 @@ Butter for the pan
   temperature and adjust time by feel/instrument, not by factor.
 - **Quantities not at line start** ("2 cloves garlic, minced" works; "Garlic — 2 cloves"
   does not) are left as-is. Reorder the line or edit by hand.
-- **Ranges** ("1-2 tsp") are parsed as `1` and leave `-2 tsp` intact, which is wrong.
-  Rewrite ranges as a single midpoint before scaling or adjust by hand.
+- **Ranges** ("1-2 tsp", "1 1/2–2 cups") scale both ends. A range written with words
+  ("1 to 2 tsp") is not recognised: only the `1` scales. Rewrite it as `1-2` first.
 - **Units that do not scale cleanly** (eggs: 3 eggs × 1.5 = 4.5 eggs) print `4 1/2 eggs`;
   round by hand — you cannot use half an egg without beating it.
 - **Decimal commas** (`1,5`) are accepted, but a comma-separated line like `1, 2` parses
   as a decimal and prints oddly; keep one ingredient per line.
-- **Zero or negative factor** is not blocked; the script will output zero/negative
-  quantities. Pass a positive factor.
+- **Zero or negative factor** exits 2 with `error: scale factor must be positive`.
+- **Spice, salt and leavening do not scale perceptually**: 2× chilli tastes more than twice
+  as hot and 2× yeast over-proofs. Scale those to the lower end (about 1.5× for a
+  doubled batch) and taste.
+- **Cooking time follows thickness, not volume**: a doubled stew in a wider pot may take
+  the same time; a doubled loaf in a deeper tin takes longer. Check doneness with a
+  thermometer, never by multiplying the time.
 
 ## Verify
 
@@ -100,4 +108,5 @@ python3 scripts/recipe_scale.py --self-test
 
 Asserts mixed-fraction and comma-decimal parsing, `200 g × 1.5 = 300 g`,
 `1 1/2 cups × 2 = 3 cups`, `1/2 tsp × 2 = 1 tsp`, half-multiplication of a mixed number
-to `3/4`, and that non-numeric lines are unchanged.
+to `3/4`, range scaling on both ends, the >16-denominator decimal fallback, a malformed
+`1/0` passing through unchanged, and that non-numeric lines are unchanged.

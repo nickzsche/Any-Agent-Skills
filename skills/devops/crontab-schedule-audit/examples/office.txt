@@ -1,0 +1,4 @@
+0 9 * * 1-5 /opt/report.sh
+0 17 * * 1-5 /opt/close-day.sh
+*/45 9-16 * * 1-5 /opt/sync.sh
+0 10 1 * * /opt/invoice.sh

@@ -20,7 +20,6 @@ TIMEOUT = 60
 
 # skill name -> reason. Never skip silently: everything here is printed.
 SKIP: dict[str, str] = {
-    "dns-mail-audit": "network lookup (DNS)",
     "date-coverage-gaps": "reads the clock (today) for the gap list",
     "exam-countdown-review": "reads the clock (today)",
     "backup-retention-math": "reads the clock (today) for retention windows",
@@ -89,9 +88,9 @@ def main() -> int:
     for md in sorted(ROOT.glob("skills/*/*/SKILL.md")):
         skill = md.parent.name
         # files a documented command writes (`--fix`, `--write-example`) stay for the
-        # skill's later commands to read; deleted after the skill is done unless
-        # the file was already there (a bundled example the command regenerates)
-        before = {p for p in md.parent.rglob("*") if p.is_file()}
+        # skill's later commands to read; afterwards new files are deleted and
+        # bundled examples the command regenerated get their old bytes back
+        before = {p: p.read_bytes() for p in md.parent.rglob("*") if p.is_file()}
         for body in fences(md):
             for cmd, doc, rc_doc in segments(body):
                 if skill in SKIP:
@@ -123,6 +122,9 @@ def main() -> int:
         for p in md.parent.rglob("*"):
             if p.is_file() and p not in before:
                 p.unlink()
+        for p, data in before.items():
+            if not p.exists() or p.read_bytes() != data:
+                p.write_bytes(data)
     print(f"\n{checked} command(s) checked, {skipped} skipped, {len(bad)} mismatch(es)")
     for b in bad:
         print("  MISMATCH", b)
