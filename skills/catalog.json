@@ -1314,6 +1314,15 @@
   "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/games/xp-level-curve/SKILL.md"
  },
  {
+  "name": "auditd-event-reconstruct",
+  "description": "Use when you have a raw Linux audit.log (auditd) and must say who ran what, which login user was behind a root command, or what a hex proctitle, cmd or EXECVE argument contains, especially when the log was copied from another machine.",
+  "category": "security",
+  "category_title": "Security",
+  "path": "skills/security/auditd-event-reconstruct/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/security/auditd-event-reconstruct/SKILL.md"
+ },
+ {
   "name": "bcrypt-cost-calibrator",
   "description": "Use when choosing or re-tuning the bcrypt work factor so login hashing takes a target time on your hardware now and in a few years.",
   "category": "security",
@@ -1600,6 +1609,15 @@
   "path": "skills/software/retry-backoff-schedule/SKILL.md",
   "has_script": true,
   "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/retry-backoff-schedule/SKILL.md"
+ },
+ {
+  "name": "robots-txt-access-check",
+  "description": "Use when you must tell whether a crawler (Googlebot, GPTBot, any bot) may fetch a URL under a robots.txt, when a page is blocked or crawled against expectation, or before a robots.txt change ships.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/robots-txt-access-check/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/robots-txt-access-check/SKILL.md"
  },
  {
   "name": "semver-bump-suggest",
