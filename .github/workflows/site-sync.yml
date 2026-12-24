@@ -1,0 +1,59 @@
+name: Site catalog sync
+
+# Regenerates catalog.json for https://nickzsche.github.io/skills/ on every push to main.
+# GITHUB_TOKEN cannot write to another repository, so publishing needs a secret named PAT
+# (fine-grained, nickzsche.github.io only, Contents: read and write). Without it the file
+# is committed to this repository's `sync` branch instead.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: site-sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      HAS_PAT: ${{ secrets.PAT != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/build_site_catalog.py --out "$RUNNER_TEMP/catalog.json"
+
+      - name: Check out the site
+        if: env.HAS_PAT == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: nickzsche/nickzsche.github.io
+          ref: master
+          token: ${{ secrets.PAT }}
+          path: target
+      - name: Check out the sync branch
+        if: env.HAS_PAT != 'true'
+        run: |
+          echo "::notice::No PAT secret, so the catalog goes to the sync branch, not to the site."
+          if git ls-remote --exit-code origin refs/heads/sync >/dev/null; then
+            git fetch --depth 1 origin sync
+            git worktree add -B sync target FETCH_HEAD
+          else
+            git worktree add --orphan -b sync target
+          fi
+
+      - name: Commit and push if changed
+        run: |
+          mkdir -p target/skills
+          cp "$RUNNER_TEMP/catalog.json" target/skills/catalog.json
+          cd target
+          git add skills/catalog.json
+          if git diff --cached --quiet; then echo "catalog unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync skills catalog from Any-Agent-Skills@${GITHUB_SHA::7}"
+          git push origin HEAD

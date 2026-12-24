@@ -1,6 +1,6 @@
 # Any Agent Skills
 
-**196 skills across 12 categories** · [Try an example](#try-an-example) · [Browse all skills](#browse-all-skills) · [Add a skill](#add-a-skill)
+**196 skills across 12 categories** · [Try an example](#try-an-example) · [Browse all skills](#browse-all-skills) · [Add a skill](#add-a-skill) · [Search on the web](https://nickzsche.github.io/skills/)
 
 Give your agent a specific task and a way to check its work. Each skill is a folder with a `SKILL.md` guide, a worked example, failure cases, and verification steps. Many also include Python scripts and sample inputs.
 
@@ -68,6 +68,8 @@ From the repository root, run the [validator](tools/validate_skills.py).
 
 ```bash
 python3 tools/validate_skills.py
+python3 tools/build_catalog.py        # refresh the table above
+python3 tools/check_examples.py       # documented output must match a real run
 ```
 
-Use `--json` for machine-readable results. The validator checks names, descriptions, required section markers, referenced script paths, and common secret patterns. Run each skill’s own verification steps separately to check its behavior.
+Use `--json` with the validator for machine-readable results. It checks names, descriptions, required section markers, referenced script paths, and common secret patterns. Run each skill’s own verification steps separately to check its behavior.

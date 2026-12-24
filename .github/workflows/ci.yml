@@ -19,6 +19,8 @@ jobs:
         run: |
           python3 tools/validate_skills.py
           python3 tools/build_catalog.py --check
+          python3 tools/build_site_catalog.py --self-test
+          python3 tools/build_site_catalog.py --out /tmp/catalog.json
       - name: Script self-tests
         run: |
           fail=0
