@@ -1,0 +1,11 @@
+.card {
+  padding: 16px;
+  margin: 12px 0;
+  gap: 8px;
+}
+.card--tight {
+  padding: 10px 15px;
+  margin: 0.5rem;
+  gap: 1.1rem;
+  width: calc(100% - 13px);
+}

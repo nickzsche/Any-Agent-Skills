@@ -1,0 +1,4 @@
+[Service]
+Type=oneshot
+ExecStart=sync.sh
+Restart=always

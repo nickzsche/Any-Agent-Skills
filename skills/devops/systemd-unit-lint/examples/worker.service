@@ -1,0 +1,13 @@
+[Unit]
+Description=Sync worker
+
+[Service]
+Type=simple
+User=sync
+ExecStart=/usr/bin/python3 /srv/sync/worker.py
+WorkingDirectory=/srv/sync
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+PrivateTmp=true
+ProtectHome=true

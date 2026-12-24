@@ -1,0 +1,5 @@
+id,city,amount,paid,date
+1,Istanbul,12.5,true,2026-01-05
+2,Ankara,30,false,2026-01-05
+3,Istanbul,,true,2026-02-01
+4,,7.25,true,2026-01-20
