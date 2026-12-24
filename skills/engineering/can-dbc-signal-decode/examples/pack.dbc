@@ -1,0 +1,30 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: BMS ECU Logger
+
+BO_ 2364540158 EEC1: 8 ECU
+ SG_ EngineSpeed : 24|16@1+ (0.125,0) [0|8031.875] "rpm" Logger
+ SG_ ActualTorque : 16|8@1+ (1,-125) [-125|125] "%" Logger
+
+BO_ 800 PackStatus: 8 BMS
+ SG_ PackVoltage : 7|16@0+ (0.1,0) [0|900] "V" Logger
+ SG_ PackCurrent : 23|16@0- (0.1,0) [-500|500] "A" Logger
+ SG_ PackTemp : 32|8@0- (1,0) [-40|85] "degC" Logger
+ SG_ State : 47|4@0+ (1,0) [0|3] "" Logger
+
+BO_ 801 CellVoltages: 5 BMS
+ SG_ Page M : 7|8@0+ (1,0) [0|1] "" Logger
+ SG_ Cell1 m0 : 15|16@0+ (0.001,0) [0|5] "V" Logger
+ SG_ Cell2 m0 : 31|16@0+ (0.001,0) [0|5] "V" Logger
+ SG_ Cell3 m1 : 15|16@0+ (0.001,0) [0|5] "V" Logger
+ SG_ Cell4 m1 : 31|16@0+ (0.001,0) [0|5] "V" Logger
+
+BO_ 419365888 ChargerStatus: 8 ECU
+ SG_ ChargerVoltage : 0|16@1+ (0.1,0) [0|900] "V" Logger
+
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+VAL_ 800 State 0 "Idle" 1 "Drive" 2 "Charge" 3 "Fault" ;

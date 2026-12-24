@@ -1,0 +1,51 @@
+2026-12-25T00:37:33+03:00 shop1 kernel: report-job invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=200
+2026-12-25T00:37:33+03:00 shop1 kernel: memory: usage 112640kB, limit 112640kB, failcnt 22
+2026-12-25T00:37:33+03:00 shop1 kernel: swap: usage 0kB, limit 0kB, failcnt 0
+2026-12-25T00:37:33+03:00 shop1 kernel: Memory cgroup stats for /system.slice/shop.service:
+2026-12-25T00:37:33+03:00 shop1 kernel: anon 68182016
+2026-12-25T00:37:33+03:00 shop1 kernel: file 46137344
+2026-12-25T00:37:33+03:00 shop1 kernel: kernel 1024000
+2026-12-25T00:37:33+03:00 shop1 kernel: kernel_stack 81920
+2026-12-25T00:37:33+03:00 shop1 kernel: pagetables 634880
+2026-12-25T00:37:33+03:00 shop1 kernel: percpu 960
+2026-12-25T00:37:33+03:00 shop1 kernel: shmem 46137344
+2026-12-25T00:37:33+03:00 shop1 kernel: inactive_anon 12288
+2026-12-25T00:37:33+03:00 shop1 kernel: active_anon 114307072
+2026-12-25T00:37:33+03:00 shop1 kernel: slab_reclaimable 109552
+2026-12-25T00:37:33+03:00 shop1 kernel: slab_unreclaimable 191856
+2026-12-25T00:37:33+03:00 shop1 kernel: slab 301408
+2026-12-25T00:37:33+03:00 shop1 kernel: Tasks state (memory values in pages):
+2026-12-25T00:37:33+03:00 shop1 kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+2026-12-25T00:37:33+03:00 shop1 kernel: [3816777]   998 3816777     5857     3358     1548     1810         0    86016        0           200 shop-master
+2026-12-25T00:37:33+03:00 shop1 kernel: [3816778]   998 3816778    11490     8240     7185     1055         0   122880        0           200 postgres
+2026-12-25T00:37:33+03:00 shop1 kernel: [3816779]   998 3816779     6626     3376     2321     1055         0    86016        0           200 shop-worker
+2026-12-25T00:37:33+03:00 shop1 kernel: [3816780]   998 3816780     6626     3376     2321     1055         0    86016        0           200 shop-worker
+2026-12-25T00:37:33+03:00 shop1 kernel: [3816781]   998 3816781     6626     3376     2321     1055         0    86016        0           200 shop-worker
+2026-12-25T00:37:33+03:00 shop1 kernel: [3816782]   998 3816782    10978     7664     6609     1055         0   118784        0           200 report-job
+2026-12-25T00:37:33+03:00 shop1 kernel: oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=/,mems_allowed=0,oom_memcg=/system.slice/shop.service,task_memcg=/system.slice/shop.service,task=postgres,pid=3816778,uid=998
+2026-12-25T00:37:33+03:00 shop1 kernel: Memory cgroup out of memory: Killed process 3816778 (postgres) total-vm:45960kB, anon-rss:28740kB, file-rss:4220kB, shmem-rss:0kB, UID:998 pgtables:120kB oom_score_adj:200
+2026-12-25T00:37:33+03:00 shop1 kernel: report-job invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=200
+2026-12-25T00:37:33+03:00 shop1 kernel: memory: usage 112640kB, limit 112640kB, failcnt 56
+2026-12-25T00:37:33+03:00 shop1 kernel: swap: usage 0kB, limit 0kB, failcnt 0
+2026-12-25T00:37:33+03:00 shop1 kernel: Memory cgroup stats for /system.slice/shop.service:
+2026-12-25T00:37:33+03:00 shop1 kernel: anon 68292608
+2026-12-25T00:37:33+03:00 shop1 kernel: file 46137344
+2026-12-25T00:37:33+03:00 shop1 kernel: kernel 913408
+2026-12-25T00:37:33+03:00 shop1 kernel: kernel_stack 65536
+2026-12-25T00:37:33+03:00 shop1 kernel: pagetables 561152
+2026-12-25T00:37:33+03:00 shop1 kernel: percpu 960
+2026-12-25T00:37:33+03:00 shop1 kernel: shmem 46137344
+2026-12-25T00:37:33+03:00 shop1 kernel: inactive_anon 12288
+2026-12-25T00:37:33+03:00 shop1 kernel: active_anon 114417664
+2026-12-25T00:37:33+03:00 shop1 kernel: slab_reclaimable 109552
+2026-12-25T00:37:33+03:00 shop1 kernel: slab_unreclaimable 171624
+2026-12-25T00:37:33+03:00 shop1 kernel: slab 281176
+2026-12-25T00:37:33+03:00 shop1 kernel: Tasks state (memory values in pages):
+2026-12-25T00:37:33+03:00 shop1 kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+2026-12-25T00:37:33+03:00 shop1 kernel: [3816777]   998 3816777     5857     3358     1548     1810         0    86016        0           200 shop-master
+2026-12-25T00:37:33+03:00 shop1 kernel: [3816779]   998 3816779     6626     3376     2321     1055         0    86016        0           200 shop-worker
+2026-12-25T00:37:33+03:00 shop1 kernel: [3816780]   998 3816780     6626     3376     2321     1055         0    86016        0           200 shop-worker
+2026-12-25T00:37:33+03:00 shop1 kernel: [3816781]   998 3816781     6626     3376     2321     1055         0    86016        0           200 shop-worker
+2026-12-25T00:37:33+03:00 shop1 kernel: [3816782]   998 3816782    17122    13744    12689     1055         0   167936        0           200 report-job
+2026-12-25T00:37:33+03:00 shop1 kernel: oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=/,mems_allowed=0,oom_memcg=/system.slice/shop.service,task_memcg=/system.slice/shop.service,task=report-job,pid=3816782,uid=998
+2026-12-25T00:37:33+03:00 shop1 kernel: Memory cgroup out of memory: Killed process 3816782 (report-job) total-vm:68488kB, anon-rss:50756kB, file-rss:4220kB, shmem-rss:0kB, UID:998 pgtables:164kB oom_score_adj:200
