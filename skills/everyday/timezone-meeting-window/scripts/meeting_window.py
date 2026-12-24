@@ -85,8 +85,8 @@ def self_test() -> int:
     assert fmt(r["full"][0]["start"].astimezone(r["tz"][0])) == "16:00"
     assert fmt(r["full"][0]["start"].astimezone(r["tz"][1])) == "09:00"
     assert len(r["full"]) == 3
-    r = overlap(["Asia/Tokyo", "America/Los_Angeles"], 9, 18, 1)
-    assert not r["full"], "16h gap cannot overlap in business hours"
+    r = overlap(["Asia/Tokyo", "America/Sao_Paulo"], 9, 18, 1, day="2026-06-15")
+    assert not r["full"], "12h gap (UTC+9 vs UTC-3) cannot overlap in business hours"
     assert 0 <= r["partial_ok"] < 2
     for bad in (lambda: overlap(["Mars/Olympus"], 9, 18, 1), lambda: overlap([], 9, 18, 1),
                 lambda: overlap(["UTC"], 18, 9, 1), lambda: overlap(["UTC"], 9, 18, 0)):

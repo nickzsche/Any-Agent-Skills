@@ -69,7 +69,8 @@ $ python3 scripts/meeting_window.py --zones Europe/Istanbul,America/New_York --d
 Istanbul is 7 hours ahead of New York in summer, so the overlap is 16:00–18:00 Istanbul,
 09:00–11:00 New York. Adding Tokyo (`--zones Europe/Istanbul,America/New_York,Asia/Tokyo`)
 gives no full overlap; the script reports the best compromise and names the zone left
-outside its hours.
+outside its hours. (Tokyo and Los Angeles do share one slot — Tokyo 09:00 is Los Angeles
+17:00 — so "no overlap" needs a 12-hour gap such as Tokyo and São Paulo.)
 
 ## Failure cases
 
@@ -91,5 +92,5 @@ python3 scripts/meeting_window.py --self-test
 
 Asserts a full 17-slot overlap for two same-offset zones, 16:00 Istanbul / 09:00 New
 York as the earliest of three slots on 15 June 2026, no full overlap between Tokyo and
-Los Angeles, and that an unknown zone, an empty list, an inverted window and a zero
+São Paulo, and that an unknown zone, an empty list, an inverted window and a zero
 length each raise.
