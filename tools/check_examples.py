@@ -88,6 +88,10 @@ def main() -> int:
     bad: list[str] = []
     for md in sorted(ROOT.glob("skills/*/*/SKILL.md")):
         skill = md.parent.name
+        # files a documented command writes (`--fix`, `--write-example`) stay for the
+        # skill's later commands to read; deleted after the skill is done unless
+        # the file was already there (a bundled example the command regenerates)
+        before = {p for p in md.parent.rglob("*") if p.is_file()}
         for body in fences(md):
             for cmd, doc, rc_doc in segments(body):
                 if skill in SKIP:
@@ -108,10 +112,6 @@ def main() -> int:
                     bad.append(f"{skill}: TIMEOUT  {cmd}")
                     continue
                 checked += 1
-                # a documented command may write a file (`--fix`, `--write-example`):
-                # remove what it wrote so the tree stays clean and the next run is identical
-                for m in re.finditer(r"^wrote (\S+)", r.stdout, re.M):
-                    (md.parent / m.group(1)).unlink(missing_ok=True)
                 real = norm(r.stdout.splitlines())
                 want = norm(doc)
                 if real != want:
@@ -120,6 +120,9 @@ def main() -> int:
                     bad.append(f"{skill}: $ {cmd}\n      doc exit: {rc_doc}\n      real exit: {r.returncode}")
                 elif verbose:
                     print(f"  ok   {skill}: {cmd[:70]}")
+        for p in md.parent.rglob("*"):
+            if p.is_file() and p not in before:
+                p.unlink()
     print(f"\n{checked} command(s) checked, {skipped} skipped, {len(bad)} mismatch(es)")
     for b in bad:
         print("  MISMATCH", b)
