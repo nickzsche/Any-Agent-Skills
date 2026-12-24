@@ -42,6 +42,7 @@ def render(w, h, bpp, fmt, target) -> str:
 
 
 def self_test() -> int:
+    assert _file_error(FileNotFoundError(2, "No such file or directory", "missing.csv"), out=__import__("io").StringIO()) == 2
     assert abs(size_kb(1920, 1080, 0.5) - 126.5625) < 1e-9
     assert max_pixels(300, 0.5) == 4915200
     assert max_pixels(300, 1.0) == 2457600
@@ -77,5 +78,16 @@ def main() -> int:
     return 0
 
 
+def _file_error(e: OSError, out=None) -> int:
+    """One line `error: <file>: <reason>`; return exit code 2."""
+    import sys
+    print(f"error: {getattr(e, 'filename', None) or e}: {e.strerror or e}",
+          file=out if out is not None else sys.stderr)
+    return 2
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except OSError as e:
+        raise SystemExit(_file_error(e))

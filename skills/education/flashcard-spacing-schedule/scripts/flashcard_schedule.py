@@ -44,6 +44,7 @@ def render(rows: list[dict]) -> str:
 
 
 def self_test() -> int:
+    assert _file_error(FileNotFoundError(2, "No such file or directory", "missing.csv"), out=__import__("io").StringIO()) == 2
     rows = schedule([5, 4, 3, 5, 2, 4])
     assert [r["interval"] for r in rows] == [1, 6, 16, 39, 1, 1]
     assert [r["day"] for r in rows] == [0, 1, 7, 23, 62, 63]
@@ -80,5 +81,16 @@ def main() -> int:
     return 0
 
 
+def _file_error(e: OSError, out=None) -> int:
+    """One line `error: <file>: <reason>`; return exit code 2."""
+    import sys
+    print(f"error: {getattr(e, 'filename', None) or e}: {e.strerror or e}",
+          file=out if out is not None else sys.stderr)
+    return 2
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except OSError as e:
+        raise SystemExit(_file_error(e))

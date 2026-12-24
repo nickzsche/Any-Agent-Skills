@@ -63,6 +63,7 @@ def main() -> int:
 
 
 def self_test() -> int:
+    assert _file_error(FileNotFoundError(2, "No such file or directory", "missing.csv"), out=__import__("io").StringIO()) == 2
     assert check("Cuts cloud costs by a third", 60, 10) == []
     p = check("Ten ways to cut your cloud bill today and save money every single month", 60, 10)
     assert any("chars" in x for x in p) and any("words" in x for x in p), p
@@ -73,5 +74,16 @@ def self_test() -> int:
     return 0
 
 
+def _file_error(e: OSError, out=None) -> int:
+    """One line `error: <file>: <reason>`; return exit code 2."""
+    import sys
+    print(f"error: {getattr(e, 'filename', None) or e}: {e.strerror or e}",
+          file=out if out is not None else sys.stderr)
+    return 2
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except OSError as e:
+        raise SystemExit(_file_error(e))

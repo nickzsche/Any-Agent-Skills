@@ -53,6 +53,7 @@ def main() -> int:
 
 
 def _self_test() -> None:
+    assert _file_error(FileNotFoundError(2, "No such file or directory", "missing.csv"), out=__import__("io").StringIO()) == 2
     r = adjusted(35, 20, -5)
     assert abs(r["delta_psi"] - -4.5) < 1e-9 and abs(r["cold_set_psi"] - 30.5) < 1e-9, r
     assert abs(adjusted(35, 20, 20)["cold_set_psi"] - 35) < 1e-9
@@ -66,10 +67,21 @@ def _self_test() -> None:
     print("self-test ok")
 
 
-if __name__ == "__main__":
+def _file_error(e: OSError, out=None) -> int:
+    """One line `error: <file>: <reason>`; return exit code 2."""
     import sys
+    print(f"error: {getattr(e, 'filename', None) or e}: {e.strerror or e}",
+          file=out if out is not None else sys.stderr)
+    return 2
 
-    if "--self-test" in sys.argv:
-        _self_test()
-    else:
-        raise SystemExit(main())
+
+if __name__ == "__main__":
+    try:
+        import sys
+
+        if "--self-test" in sys.argv:
+            _self_test()
+        else:
+            raise SystemExit(main())
+    except OSError as e:
+        raise SystemExit(_file_error(e))

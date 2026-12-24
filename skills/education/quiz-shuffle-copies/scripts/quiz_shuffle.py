@@ -48,6 +48,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args(argv)
 
+    assert _file_error(FileNotFoundError(2, "No such file or directory", "missing.csv"), out=__import__("io").StringIO()) == 2
     if args.self_test:
         text = ("question,answer,wrong1,wrong2,wrong3\n"
                 "Capital of France?,Paris,Lyon,Marseille,Nice\n2+2?,4,3,5,6\n")
@@ -92,5 +93,16 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
+def _file_error(e: OSError, out=None) -> int:
+    """One line `error: <file>: <reason>`; return exit code 2."""
+    import sys
+    print(f"error: {getattr(e, 'filename', None) or e}: {e.strerror or e}",
+          file=out if out is not None else sys.stderr)
+    return 2
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except OSError as e:
+        raise SystemExit(_file_error(e))

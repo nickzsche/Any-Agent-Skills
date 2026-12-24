@@ -52,6 +52,7 @@ def render(rows: list[dict]) -> str:
 
 
 def self_test() -> int:
+    assert _file_error(FileNotFoundError(2, "No such file or directory", "missing.csv"), out=__import__("io").StringIO()) == 2
     # 78 over 60% of the course, final worth 40%: 80 overall needs (8000 - 4680) / 40 = 83
     assert abs(needed(78, 40, 80) - 83) < 1e-9
     assert needed(78, 40, 90) > 100
@@ -92,5 +93,16 @@ def main() -> int:
     return 0
 
 
+def _file_error(e: OSError, out=None) -> int:
+    """One line `error: <file>: <reason>`; return exit code 2."""
+    import sys
+    print(f"error: {getattr(e, 'filename', None) or e}: {e.strerror or e}",
+          file=out if out is not None else sys.stderr)
+    return 2
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except OSError as e:
+        raise SystemExit(_file_error(e))

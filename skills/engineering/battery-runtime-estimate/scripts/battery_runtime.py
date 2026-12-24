@@ -49,6 +49,7 @@ def render(wh, watts, eff, cutoff, charge_w, frm) -> str:
 
 
 def self_test() -> int:
+    assert _file_error(FileNotFoundError(2, "No such file or directory", "missing.csv"), out=__import__("io").StringIO()) == 2
     assert abs(runtime_hours(500, 60, 0.9, 0.9) - 6.75) < 1e-9
     assert abs(runtime_hours(100, 50) - 2) < 1e-9
     assert abs(recharge_hours(500, 100, 20) - 4) < 1e-9
@@ -88,5 +89,16 @@ def main() -> int:
     return 0
 
 
+def _file_error(e: OSError, out=None) -> int:
+    """One line `error: <file>: <reason>`; return exit code 2."""
+    import sys
+    print(f"error: {getattr(e, 'filename', None) or e}: {e.strerror or e}",
+          file=out if out is not None else sys.stderr)
+    return 2
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except OSError as e:
+        raise SystemExit(_file_error(e))

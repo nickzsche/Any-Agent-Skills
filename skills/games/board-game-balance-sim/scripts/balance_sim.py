@@ -41,6 +41,7 @@ def verdict(r):
 
 
 def self_test():
+    assert _file_error(FileNotFoundError(2, "No such file or directory", "missing.csv"), out=__import__("io").StringIO()) == 2
     r = simulate([5, 5, 5], [5, 5, 5], 20000, 1.0, 1)
     assert abs(r["a_win_pct"] - 50) < 2, r
     r = simulate([9, 9, 9], [1, 1, 1], 20000, 1.0, 1)
@@ -85,5 +86,16 @@ def main():
     print("verdict: " + verdict(r))
 
 
+def _file_error(e: OSError, out=None) -> int:
+    """One line `error: <file>: <reason>`; return exit code 2."""
+    import sys
+    print(f"error: {getattr(e, 'filename', None) or e}: {e.strerror or e}",
+          file=out if out is not None else sys.stderr)
+    return 2
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except OSError as e:
+        raise SystemExit(_file_error(e))

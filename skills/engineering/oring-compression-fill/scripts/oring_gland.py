@@ -43,6 +43,7 @@ def report(cs, width, depth, **kw):
 
 
 def self_test():
+    assert _file_error(FileNotFoundError(2, "No such file or directory", "missing.csv"), out=__import__("io").StringIO()) == 2
     r = gland(2.62, 3.6, 2.0, 9.19, 8.9)
     assert abs(r["squeeze_pct"] - 23.664) < 0.01, r
     assert abs(r["fill_pct"] - 74.879) < 0.01, r
@@ -81,5 +82,16 @@ def main():
                free_id=a.free_id_mm, groove_id=a.groove_id_mm)
 
 
+def _file_error(e: OSError, out=None) -> int:
+    """One line `error: <file>: <reason>`; return exit code 2."""
+    import sys
+    print(f"error: {getattr(e, 'filename', None) or e}: {e.strerror or e}",
+          file=out if out is not None else sys.stderr)
+    return 2
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except OSError as e:
+        raise SystemExit(_file_error(e))

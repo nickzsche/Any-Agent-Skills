@@ -19,6 +19,7 @@ def cycles_to_10x(k):
 
 
 def self_test():
+    assert _file_error(FileNotFoundError(2, "No such file or directory", "missing.csv"), out=__import__("io").StringIO()) == 2
     assert abs(k_factor(3, 0.2) - 0.6) < 1e-9
     assert k_factor(0, 0.5) == 0
     assert cycles_to_10x(0) is None
@@ -59,5 +60,16 @@ def main():
     print("cycles to 10x     " + (f"{c10:.1f}" if c10 else "never"))
 
 
+def _file_error(e: OSError, out=None) -> int:
+    """One line `error: <file>: <reason>`; return exit code 2."""
+    import sys
+    print(f"error: {getattr(e, 'filename', None) or e}: {e.strerror or e}",
+          file=out if out is not None else sys.stderr)
+    return 2
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except OSError as e:
+        raise SystemExit(_file_error(e))

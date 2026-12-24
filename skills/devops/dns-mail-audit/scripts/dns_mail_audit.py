@@ -22,14 +22,15 @@ except ImportError:
     HAVE_DNSPYTHON = False
 
 
-def audit(domain: str, resolver=None) -> dict:
+def audit(domain: str, resolver=None, lookup=None) -> dict:
+    """`lookup(domain, family)` -> list of IPs; defaults to socket.getaddrinfo (network)."""
     res: dict = {"domain": domain, "a": [], "aaaa": [], "mx": [], "txt": [], "spf": None,
                  "dmarc": None, "warnings": []}
+    lookup = lookup or (lambda d, fam: [ai[4][0] for ai in socket.getaddrinfo(d, None, fam)])
     for fam, key in ((socket.AF_INET, "a"), (socket.AF_INET6, "aaaa")):
         try:
-            seen = sorted({ai[4][0] for ai in socket.getaddrinfo(domain, None, fam)})
-            res[key] = seen
-        except socket.gaierror:
+            res[key] = sorted(set(lookup(domain, fam)))
+        except (socket.gaierror, OSError):
             pass
     if resolver:
         for rt, key in (("MX", "mx"), ("TXT", "txt")):
@@ -73,16 +74,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args(argv)
 
+    assert _file_error(FileNotFoundError(2, "No such file or directory", "missing.csv"), out=__import__("io").StringIO()) == 2
     if args.self_test:
-        # ponytail: fixture domain never resolves; A/AAAA lookup fails silently
+        offline = lambda d, fam: (_ for _ in ()).throw(socket.gaierror(8, "offline"))
         dom = "mail.example.invalid"
         fx = {(dom, "MX"): ["10 mail.example.com."],
               (dom, "TXT"): ['"v=spf1 mx -all"'],
               (f"_dmarc.{dom}", "TXT"): ['"v=DMARC1; p=reject"']}
-        res = audit(dom, FakeResolver(fx))
+        res = audit(dom, FakeResolver(fx), offline)
         assert res["spf"] == "v=spf1 mx -all" and res["dmarc"] == "v=DMARC1; p=reject", res
         assert res["warnings"] == ["MX present but no A/AAAA record"], res
-        res = audit(dom, FakeResolver({}))
+        res = audit(dom, FakeResolver({}), offline)
         assert res["spf"] is None and any("DMARC" in w for w in res["warnings"]), res
         print("self-test ok")
         return 0
@@ -106,5 +108,16 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
+def _file_error(e: OSError, out=None) -> int:
+    """One line `error: <file>: <reason>`; return exit code 2."""
+    import sys
+    print(f"error: {getattr(e, 'filename', None) or e}: {e.strerror or e}",
+          file=out if out is not None else sys.stderr)
+    return 2
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except OSError as e:
+        raise SystemExit(_file_error(e))

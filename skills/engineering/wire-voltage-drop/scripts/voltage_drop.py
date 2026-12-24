@@ -47,6 +47,7 @@ def calc(amps: float, length_ft: float, awg: int, voltage: float, system: str,
 
 
 def selftest() -> int:
+    assert _file_error(FileNotFoundError(2, "No such file or directory", "missing.csv"), out=__import__("io").StringIO()) == 2
     assert parse_awg("1/0") == 0 and parse_awg("4/0") == -3 and parse_awg("14") == 14
     r1 = calc(15, 100, 14, 120, "1ph")
     assert abs(r1["drop_v"] - 9.21) < 1e-6 and not r1["pass"], r1
@@ -91,5 +92,16 @@ def main() -> int:
     return 0 if res["pass"] else 1
 
 
+def _file_error(e: OSError, out=None) -> int:
+    """One line `error: <file>: <reason>`; return exit code 2."""
+    import sys
+    print(f"error: {getattr(e, 'filename', None) or e}: {e.strerror or e}",
+          file=out if out is not None else sys.stderr)
+    return 2
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except OSError as e:
+        raise SystemExit(_file_error(e))

@@ -87,6 +87,7 @@ def main() -> int:
     ap.add_argument("--min-interval", type=int, help="flag schedules tighter than this many minutes")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args()
+    assert _file_error(FileNotFoundError(2, "No such file or directory", "missing.csv"), out=__import__("io").StringIO()) == 2
     if a.self_test:
         lines = ["# comment", "*/5 * * * * /opt/poll.sh", "0 9 * * 1 /opt/report.sh"]
         assert check(lines, True, None, None) == []
@@ -113,5 +114,16 @@ def main() -> int:
     return 1 if flags else 0
 
 
+def _file_error(e: OSError, out=None) -> int:
+    """One line `error: <file>: <reason>`; return exit code 2."""
+    import sys
+    print(f"error: {getattr(e, 'filename', None) or e}: {e.strerror or e}",
+          file=out if out is not None else sys.stderr)
+    return 2
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except OSError as e:
+        raise SystemExit(_file_error(e))

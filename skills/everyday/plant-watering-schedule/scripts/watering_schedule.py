@@ -68,6 +68,7 @@ def main() -> int:
 
 
 def self_test() -> int:
+    assert _file_error(FileNotFoundError(2, "No such file or directory", "missing.csv"), out=__import__("io").StringIO()) == 2
     start = date(2026, 6, 1)
     rows = schedule(start, 7, [("Basil", 2), ("Succulent", 14)])
     assert [d.isoformat() for d, _ in rows] == ["2026-06-01", "2026-06-03", "2026-06-05", "2026-06-07"], rows
@@ -84,5 +85,16 @@ def self_test() -> int:
     return 0
 
 
+def _file_error(e: OSError, out=None) -> int:
+    """One line `error: <file>: <reason>`; return exit code 2."""
+    import sys
+    print(f"error: {getattr(e, 'filename', None) or e}: {e.strerror or e}",
+          file=out if out is not None else sys.stderr)
+    return 2
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except OSError as e:
+        raise SystemExit(_file_error(e))

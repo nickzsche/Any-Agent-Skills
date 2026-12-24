@@ -33,8 +33,10 @@ def fix_docx_document(xml: str) -> str:
 
 
 def process(path: Path, dry_run: bool = False) -> list[str]:
+    if not path.exists():
+        raise FileNotFoundError(2, "No such file or directory", str(path))
     if path.suffix.lower() not in (".docx", ".xlsx"):
-        raise SystemExit(f"{path}: only .docx/.xlsx")
+        raise SystemExit(f"error: {path}: only .docx/.xlsx")
     try:
         with zipfile.ZipFile(path) as z:
             items = [(i, z.read(i.filename)) for i in z.infolist()]
@@ -85,6 +87,7 @@ def main(argv: list[str]) -> int:
 
 
 def _self_test() -> None:
+    assert _file_error(FileNotFoundError(2, "No such file or directory", "missing.csv"), out=__import__("io").StringIO()) == 2
     import tempfile
 
     doc = ('<?xml version="1.0"?><w:document><w:body>'
@@ -117,8 +120,19 @@ def _self_test() -> None:
     print("strip_office_meta self-test ok")
 
 
+def _file_error(e: OSError, out=None) -> int:
+    """One line `error: <file>: <reason>`; return exit code 2."""
+    import sys
+    print(f"error: {getattr(e, 'filename', None) or e}: {e.strerror or e}",
+          file=out if out is not None else sys.stderr)
+    return 2
+
+
 if __name__ == "__main__":
-    if "--self-test" in sys.argv:
-        _self_test()
-    else:
-        raise SystemExit(main(sys.argv[1:]))
+    try:
+        if "--self-test" in sys.argv:
+            _self_test()
+        else:
+            raise SystemExit(main(sys.argv[1:]))
+    except OSError as e:
+        raise SystemExit(_file_error(e))

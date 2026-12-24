@@ -129,6 +129,7 @@ def render(findings: list[tuple[str, str, str]]) -> str:
 
 
 def self_test() -> int:
+    assert _file_error(FileNotFoundError(2, "No such file or directory", "missing.csv"), out=__import__("io").StringIO()) == 2
     weak = parse_headers(
         "HTTP/1.1 200 OK\r\nServer: nginx/1.18.0\r\n"
         "Content-Security-Policy: default-src 'self'; script-src 'unsafe-inline' *\r\n"
@@ -175,7 +176,7 @@ def main() -> int:
     if args.headers:
         try:
             text = Path(args.headers).read_text(encoding="utf-8")
-        except OSError as exc:
+        except Exception as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 2
     else:
@@ -194,5 +195,16 @@ def main() -> int:
     return 1 if any(s == "FAIL" for s, _, _ in findings) else 0
 
 
+def _file_error(e: OSError, out=None) -> int:
+    """One line `error: <file>: <reason>`; return exit code 2."""
+    import sys
+    print(f"error: {getattr(e, 'filename', None) or e}: {e.strerror or e}",
+          file=out if out is not None else sys.stderr)
+    return 2
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except OSError as e:
+        raise SystemExit(_file_error(e))

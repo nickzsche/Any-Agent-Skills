@@ -58,6 +58,7 @@ def scan_dir(root: Path, exts: set[str]) -> list[tuple[Path, int, str, str]]:
 
 
 def selftest() -> int:
+    assert _file_error(FileNotFoundError(2, "No such file or directory", "missing.csv"), out=__import__("io").StringIO()) == 2
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         (root / "a.py").write_text("import hashlib\nh = hashlib.md5(b'x')\n", encoding="utf-8")
@@ -80,6 +81,8 @@ def main() -> int:
     if not a.path:
         ap.error("path required")
     root = Path(a.path)
+    if not root.exists():
+        raise FileNotFoundError(2, "No such file or directory", a.path)
     exts = {e.strip().lower() for e in a.ext.split(",")} if a.ext else DEFAULT_EXT
     hits = scan_dir(root, exts) if root.is_dir() else [(root, n, l, s) for n, l, s in scan_file(root)]
     for p, n, label, snippet in hits:
@@ -88,5 +91,16 @@ def main() -> int:
     return 1 if hits else 0
 
 
+def _file_error(e: OSError, out=None) -> int:
+    """One line `error: <file>: <reason>`; return exit code 2."""
+    import sys
+    print(f"error: {getattr(e, 'filename', None) or e}: {e.strerror or e}",
+          file=out if out is not None else sys.stderr)
+    return 2
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except OSError as e:
+        raise SystemExit(_file_error(e))

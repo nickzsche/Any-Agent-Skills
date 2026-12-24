@@ -90,6 +90,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args(argv)
 
+    assert _file_error(FileNotFoundError(2, "No such file or directory", "missing.csv"), out=__import__("io").StringIO()) == 2
     if args.self_test:
         css = "body{margin:0} .card{} #main{} .gone{} a:hover{} @media (min-width:1px){.m{}}"
         html = '<body><div id="main" class="card"></div></body>'
@@ -103,7 +104,7 @@ def main(argv: list[str] | None = None) -> int:
         ap.error("css and html paths required")
     try:
         r = unused(open(args.css).read(), open(args.html).read())
-    except OSError as e:
+    except Exception as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
     if args.json:
@@ -115,5 +116,16 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
+def _file_error(e: OSError, out=None) -> int:
+    """One line `error: <file>: <reason>`; return exit code 2."""
+    import sys
+    print(f"error: {getattr(e, 'filename', None) or e}: {e.strerror or e}",
+          file=out if out is not None else sys.stderr)
+    return 2
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except OSError as e:
+        raise SystemExit(_file_error(e))

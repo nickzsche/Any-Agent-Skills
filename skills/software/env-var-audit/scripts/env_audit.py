@@ -107,7 +107,7 @@ def write_example(path: Path, rows, doc_values: dict[str, str]) -> None:
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
-    ap.add_argument("--example", default=None)
+    ap.add_argument("--example", default=None, help="documented file (default: .env.example, optional)")
     ap.add_argument("--write-example", default=None)
     ap.add_argument("--allow", default="")
     ap.add_argument("--no-skip", action="store_true")
@@ -120,6 +120,8 @@ def main(argv: list[str]) -> int:
 
     root = Path(args.root).resolve()
     example = Path(args.example).resolve() if args.example else root / ".env.example"
+    if args.example and not example.exists():  # explicit path must exist; the default is optional
+        raise FileNotFoundError(2, "No such file or directory", str(example))
     allow = set(DEFAULT_ALLOW) | {a for a in args.allow.split(",") if a}
     skip = set() if args.no_skip else set(DEFAULT_SKIP)
 
@@ -148,6 +150,7 @@ def main(argv: list[str]) -> int:
 
 
 def self_test() -> int:
+    assert _file_error(FileNotFoundError(2, "No such file or directory", "missing.csv"), out=__import__("io").StringIO()) == 2
     import tempfile
 
     with tempfile.TemporaryDirectory() as td:
@@ -199,5 +202,16 @@ def self_test() -> int:
     return 0
 
 
+def _file_error(e: OSError, out=None) -> int:
+    """One line `error: <file>: <reason>`; return exit code 2."""
+    import sys
+    print(f"error: {getattr(e, 'filename', None) or e}: {e.strerror or e}",
+          file=out if out is not None else sys.stderr)
+    return 2
+
+
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1:]))
+    try:
+        raise SystemExit(main(sys.argv[1:]))
+    except OSError as e:
+        raise SystemExit(_file_error(e))
