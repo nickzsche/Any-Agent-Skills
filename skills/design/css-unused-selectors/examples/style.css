@@ -1,0 +1,6 @@
+body{margin:0;font:14px sans-serif}
+.card{padding:8px}
+#main{max-width:60em}
+.gone{display:none}
+a:hover{text-decoration:underline}
+@media (min-width:600px){.wide{display:flex}}
