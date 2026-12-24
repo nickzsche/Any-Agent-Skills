@@ -1,0 +1,1766 @@
+[
+ {
+  "name": "filament-print-cost",
+  "description": "Use when a slicer gives filament grams and print hours and you need the cost of that print in filament and electricity.",
+  "category": "3d-art",
+  "category_title": "3D art",
+  "path": "skills/3d-art/filament-print-cost/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/3d-art/filament-print-cost/SKILL.md"
+ },
+ {
+  "name": "gltf-primitive-budget",
+  "description": "Use when a .gltf model may be too heavy for a web, mobile or engine budget and you need triangle, vertex, material and texture counts per mesh. Reads the JSON .gltf, reports totals and flags budgets exceeded.",
+  "category": "3d-art",
+  "category_title": "3D art",
+  "path": "skills/3d-art/gltf-primitive-budget/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/3d-art/gltf-primitive-budget/SKILL.md"
+ },
+ {
+  "name": "obj-mesh-sanity",
+  "description": "Use when an OBJ mesh arrives from a scanner, a CAD export or a download and you must know if it is printable or renderable before spending time on it. Reports bounds, degenerate faces, non-manifold edges and open holes from the file itself.",
+  "category": "3d-art",
+  "category_title": "3D art",
+  "path": "skills/3d-art/obj-mesh-sanity/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/3d-art/obj-mesh-sanity/SKILL.md"
+ },
+ {
+  "name": "print-time-estimate",
+  "description": "Use when you want a rough 3D print duration from model height, layer height and per-layer path lengths before slicing, to decide whether a print fits the time you have.",
+  "category": "3d-art",
+  "category_title": "3D art",
+  "path": "skills/3d-art/print-time-estimate/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/3d-art/print-time-estimate/SKILL.md"
+ },
+ {
+  "name": "stl-watertight-check",
+  "description": "Use when a 3D-print STL needs a watertightness check before slicing or sending to a printer.",
+  "category": "3d-art",
+  "category_title": "3D art",
+  "path": "skills/3d-art/stl-watertight-check/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/3d-art/stl-watertight-check/SKILL.md"
+ },
+ {
+  "name": "texture-texel-density",
+  "description": "Use when checking 3D asset texel density (px/cm) or choosing a texture resolution.",
+  "category": "3d-art",
+  "category_title": "3D art",
+  "path": "skills/3d-art/texture-texel-density/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/3d-art/texture-texel-density/SKILL.md"
+ },
+ {
+  "name": "texture-vram-budget",
+  "description": "Use when a texture set may exceed a VRAM budget and you need a smaller format.",
+  "category": "3d-art",
+  "category_title": "3D art",
+  "path": "skills/3d-art/texture-vram-budget/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/3d-art/texture-vram-budget/SKILL.md"
+ },
+ {
+  "name": "break-even-calculator",
+  "description": "Use when a product or service needs its break-even point, contribution margin or margin of safety from fixed costs, price and variable cost. Computes units and revenue to break even and the profit at an expected volume.",
+  "category": "business",
+  "category_title": "Business",
+  "path": "skills/business/break-even-calculator/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/business/break-even-calculator/SKILL.md"
+ },
+ {
+  "name": "cash-runway-projection",
+  "description": "Use when you know today's cash balance and monthly burn and need the month the balance hits zero, including a growing or shrinking burn.",
+  "category": "business",
+  "category_title": "Business",
+  "path": "skills/business/cash-runway-projection/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/business/cash-runway-projection/SKILL.md"
+ },
+ {
+  "name": "customer-lifetime-value",
+  "description": "Use when you have average order value, purchase frequency, margin and churn and need a customer lifetime value plus a CLV to acquisition-cost ratio and payback period.",
+  "category": "business",
+  "category_title": "Business",
+  "path": "skills/business/customer-lifetime-value/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/business/customer-lifetime-value/SKILL.md"
+ },
+ {
+  "name": "depreciation-schedule",
+  "description": "Use when an asset needs a year-by-year depreciation schedule and book value under straight-line or declining balance.",
+  "category": "business",
+  "category_title": "Business",
+  "path": "skills/business/depreciation-schedule/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/business/depreciation-schedule/SKILL.md"
+ },
+ {
+  "name": "discount-stack-price",
+  "description": "Use when a price has several stacked coupons or discounts and you need the final amount, showing each step and the effective total percentage saved.",
+  "category": "business",
+  "category_title": "Business",
+  "path": "skills/business/discount-stack-price/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/business/discount-stack-price/SKILL.md"
+ },
+ {
+  "name": "freelance-quote-builder",
+  "description": "Use when turning estimated hours and a rate into a client quote with expenses, margin, discount and tax.",
+  "category": "business",
+  "category_title": "Business",
+  "path": "skills/business/freelance-quote-builder/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/business/freelance-quote-builder/SKILL.md"
+ },
+ {
+  "name": "invoice-aging-buckets",
+  "description": "Use when an accounts-receivable export needs aging buckets (current, 1-30, 31-60, 61-90, 90+), overdue totals and top debtors as of a date.",
+  "category": "business",
+  "category_title": "Business",
+  "path": "skills/business/invoice-aging-buckets/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/business/invoice-aging-buckets/SKILL.md"
+ },
+ {
+  "name": "little-law-queue-estimate",
+  "description": "Use when a queue's arrival rate, concurrency or wait time is unknown and the other two are measured.",
+  "category": "business",
+  "category_title": "Business",
+  "path": "skills/business/little-law-queue-estimate/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/business/little-law-queue-estimate/SKILL.md"
+ },
+ {
+  "name": "meeting-cost-calculator",
+  "description": "Use when estimating the cost of a meeting or a recurring meeting series from hourly rates.",
+  "category": "business",
+  "category_title": "Business",
+  "path": "skills/business/meeting-cost-calculator/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/business/meeting-cost-calculator/SKILL.md"
+ },
+ {
+  "name": "pricing-tier-design",
+  "description": "Use when a product needs two or three price tiers and the current instinct is \"three plans, middle one wins\". Designs tiers by capability partitions and usage fences, then checks the fences against real usage so the middle tier is chosen on purpose.",
+  "category": "business",
+  "category_title": "Business",
+  "path": "skills/business/pricing-tier-design/SKILL.md",
+  "has_script": false,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/business/pricing-tier-design/SKILL.md"
+ },
+ {
+  "name": "proration-refund-calc",
+  "description": "Use when a subscription refund or mid-cycle price change needs day-by-day proration.",
+  "category": "business",
+  "category_title": "Business",
+  "path": "skills/business/proration-refund-calc/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/business/proration-refund-calc/SKILL.md"
+ },
+ {
+  "name": "referral-loop-k-factor",
+  "description": "Use when estimating how a referral program's invites per user and conversion drive growth.",
+  "category": "business",
+  "category_title": "Business",
+  "path": "skills/business/referral-loop-k-factor/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/business/referral-loop-k-factor/SKILL.md"
+ },
+ {
+  "name": "sales-commission-split",
+  "description": "Use when a deal's commission pool must be split across several people.",
+  "category": "business",
+  "category_title": "Business",
+  "path": "skills/business/sales-commission-split/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/business/sales-commission-split/SKILL.md"
+ },
+ {
+  "name": "service-desk-queue-math",
+  "description": "Use when sizing a support desk or checkout lane count from arrival and service rates.",
+  "category": "business",
+  "category_title": "Business",
+  "path": "skills/business/service-desk-queue-math/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/business/service-desk-queue-math/SKILL.md"
+ },
+ {
+  "name": "stock-reorder-point",
+  "description": "Use when a safety stock and reorder point must be computed from daily demand, lead time and a target service level.",
+  "category": "business",
+  "category_title": "Business",
+  "path": "skills/business/stock-reorder-point/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/business/stock-reorder-point/SKILL.md"
+ },
+ {
+  "name": "unit-economics-sanity",
+  "description": "Use when someone quotes LTV, CAC, payback or LTV:CAC and you need to check the arithmetic and the assumptions behind it. Computes the three numbers from first principles and flags the input combinations that make them meaningless.",
+  "category": "business",
+  "category_title": "Business",
+  "path": "skills/business/unit-economics-sanity/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/business/unit-economics-sanity/SKILL.md"
+ },
+ {
+  "name": "weighted-decision-score",
+  "description": "Use when choosing between a few options such as vendors, laptops, job offers or apartment candidates against several criteria with different importance, and you need a transparent weighted ranking rather than a gut call.",
+  "category": "business",
+  "category_title": "Business",
+  "path": "skills/business/weighted-decision-score/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/business/weighted-decision-score/SKILL.md"
+ },
+ {
+  "name": "binomial-confidence-interval",
+  "description": "Use when a proportion from a survey, A/B test or pass-rate sample needs a confidence interval.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/binomial-confidence-interval/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/binomial-confidence-interval/SKILL.md"
+ },
+ {
+  "name": "cohort-retention-table",
+  "description": "Use when signup/activity events must become a monthly retention table by signup cohort. Groups users by signup month and reports the percentage active in each following month (M0..Mn).",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/cohort-retention-table/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/cohort-retention-table/SKILL.md"
+ },
+ {
+  "name": "csv-column-profile",
+  "description": "Use when an unfamiliar CSV needs profiling before import: per-column types, null rates, distinct counts, ranges and top values.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/csv-column-profile/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/csv-column-profile/SKILL.md"
+ },
+ {
+  "name": "csv-delimiter-sniff",
+  "description": "Use when a CSV won't parse and you need its delimiter, encoding and ragged rows.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/csv-delimiter-sniff/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/csv-delimiter-sniff/SKILL.md"
+ },
+ {
+  "name": "csv-encoding-doctor",
+  "description": "Use when a CSV arrives with broken accents, stray control characters, mis-sniffed delimiters or ragged rows, and you need to know what is wrong and get a clean copy. Detects encoding, repairs mojibake, and reports row/column faults before you load the file anywhere.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/csv-encoding-doctor/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/csv-encoding-doctor/SKILL.md"
+ },
+ {
+  "name": "date-coverage-gaps",
+  "description": "Use when a set of date ranges such as backups, log exports, insurance periods, shifts or subscriptions must fully cover a reference period, and you need the uncovered gaps and any overlaps listed.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/date-coverage-gaps/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/date-coverage-gaps/SKILL.md"
+ },
+ {
+  "name": "date-range-gap-finder",
+  "description": "Use when a dated CSV may have missing days, weeks, or months between its first and last row.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/date-range-gap-finder/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/date-range-gap-finder/SKILL.md"
+ },
+ {
+  "name": "duplicate-row-detector",
+  "description": "Use when a CSV may contain repeated rows or the same key with conflicting values.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/duplicate-row-detector/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/duplicate-row-detector/SKILL.md"
+ },
+ {
+  "name": "event-log-period-finder",
+  "description": "Use when a timestamped event log needs its dominant cycle (daily, weekly) identified.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/event-log-period-finder/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/event-log-period-finder/SKILL.md"
+ },
+ {
+  "name": "fk-candidate-finder",
+  "description": "Use when two CSV exports have no declared relationship and you need the likely foreign-key column.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/fk-candidate-finder/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/fk-candidate-finder/SKILL.md"
+ },
+ {
+  "name": "histogram-bucket-builder",
+  "description": "Use when you have a plain list of numbers and need histogram buckets with counts and an ASCII bar chart, choosing either a bucket count or a fixed bucket width.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/histogram-bucket-builder/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/histogram-bucket-builder/SKILL.md"
+ },
+ {
+  "name": "http-log-attack-triage",
+  "description": "Use when triaging an access log for attack patterns with per-IP evidence and a triage table.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/http-log-attack-triage/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/http-log-attack-triage/SKILL.md"
+ },
+ {
+  "name": "iso-week-date",
+  "description": "Use when a dataset or report uses ISO week numbers like 2026-W01 and you need the calendar dates they cover, or the reverse.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/iso-week-date/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/iso-week-date/SKILL.md"
+ },
+ {
+  "name": "json-shape-diff",
+  "description": "Use when comparing two JSON API responses or fixtures to see what fields were added, removed or changed type before deploying a parser change. Reports field paths and types, not values.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/json-shape-diff/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/json-shape-diff/SKILL.md"
+ },
+ {
+  "name": "jsonl-validator",
+  "description": "Use when validating JSON Lines files for parse errors and key coverage.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/jsonl-validator/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/jsonl-validator/SKILL.md"
+ },
+ {
+  "name": "numeric-column-type",
+  "description": "Use when a column of raw numeric strings must be classified as integer, float or big-integer before loading into a typed schema.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/numeric-column-type/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/numeric-column-type/SKILL.md"
+ },
+ {
+  "name": "outlier-iqr-flag",
+  "description": "Use when a CSV has numeric columns and you need to find the rows whose values are suspiciously far from the rest before charting or averaging.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/outlier-iqr-flag/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/outlier-iqr-flag/SKILL.md"
+ },
+ {
+  "name": "pareto-top-contributors",
+  "description": "Use when you have name/value pairs and need to know which few items drive most of the total.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/pareto-top-contributors/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/pareto-top-contributors/SKILL.md"
+ },
+ {
+  "name": "pg-explain-triage",
+  "description": "Use when a PostgreSQL query is slow and you have, or can get, its EXPLAIN ANALYZE output and need to know which plan node really costs the time and what to change.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/pg-explain-triage/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/pg-explain-triage/SKILL.md"
+ },
+ {
+  "name": "pivot-table-text",
+  "description": "Use when a long CSV of category, category, value rows needs to become a cross-tab (one row per group, one column per sub-group) as text or JSON.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/pivot-table-text/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/pivot-table-text/SKILL.md"
+ },
+ {
+  "name": "primary-key-candidate",
+  "description": "Use when a CSV column must be checked for uniqueness and empties before it is used as a primary key or join key.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/primary-key-candidate/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/primary-key-candidate/SKILL.md"
+ },
+ {
+  "name": "sql-join-cardinality",
+  "description": "Use when you are about to join two tables and want an estimate of the resulting row count and fan-out before running the query.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/sql-join-cardinality/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/sql-join-cardinality/SKILL.md"
+ },
+ {
+  "name": "sqlite-bloat-report",
+  "description": "Use when a SQLite database file has grown and you need to know which tables hold the space and how much a VACUUM would reclaim.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/sqlite-bloat-report/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/sqlite-bloat-report/SKILL.md"
+ },
+ {
+  "name": "sqlite-schema-diff",
+  "description": "Use when a SQLite database's schema changed between two files or two backups and you need to know exactly what changed before running a migration. Compares tables, columns, types and indexes and reports additions, removals and type changes.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/sqlite-schema-diff/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/sqlite-schema-diff/SKILL.md"
+ },
+ {
+  "name": "survey-open-text-coding",
+  "description": "Use when free-text survey answers are a wall of comments and someone wants \"the themes\" out of them. Codes responses into a scheme with counts, separates frequency from severity, and reports a defensible summary instead of a few memorable quotes.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/survey-open-text-coding/SKILL.md",
+  "has_script": false,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/survey-open-text-coding/SKILL.md"
+ },
+ {
+  "name": "survey-sample-size",
+  "description": "Use when a survey needs a defensible sample size from a confidence level, margin and expected rate.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/survey-sample-size/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/survey-sample-size/SKILL.md"
+ },
+ {
+  "name": "timestamp-offset-audit",
+  "description": "Use when auditing CSV timestamp columns for missing timezones or mixed UTC offsets before loading them into a database or joining across systems.",
+  "category": "data",
+  "category_title": "Data",
+  "path": "skills/data/timestamp-offset-audit/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/data/timestamp-offset-audit/SKILL.md"
+ },
+ {
+  "name": "alt-text-audit",
+  "description": "Use when images in markdown or HTML docs need an accessibility check for missing, empty or unhelpful alt text.",
+  "category": "design",
+  "category_title": "Design",
+  "path": "skills/design/alt-text-audit/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/design/alt-text-audit/SKILL.md"
+ },
+ {
+  "name": "color-contrast-tokens",
+  "description": "Use when text and background colours must meet WCAG contrast before shipping, given either as CSS custom-property tokens or as plain hex pairs, or when a palette looks fine to the eye but fails an accessibility audit.",
+  "category": "design",
+  "category_title": "Design",
+  "path": "skills/design/color-contrast-tokens/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/design/color-contrast-tokens/SKILL.md"
+ },
+ {
+  "name": "css-spacing-audit",
+  "description": "Use when checking CSS spacing values for off-grid pixels against a 4px/8px design grid and you want file:line evidence plus a value summary.",
+  "category": "design",
+  "category_title": "Design",
+  "path": "skills/design/css-spacing-audit/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/design/css-spacing-audit/SKILL.md"
+ },
+ {
+  "name": "css-specificity-score",
+  "description": "Use when two CSS rules target the same element and you need to know which one wins or why a style is being overridden.",
+  "category": "design",
+  "category_title": "Design",
+  "path": "skills/design/css-specificity-score/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/design/css-specificity-score/SKILL.md"
+ },
+ {
+  "name": "css-unused-selectors",
+  "description": "Use when a stylesheet has grown and you want the selectors that match nothing in a given HTML page, to delete them safely.",
+  "category": "design",
+  "category_title": "Design",
+  "path": "skills/design/css-unused-selectors/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/design/css-unused-selectors/SKILL.md"
+ },
+ {
+  "name": "fluid-type-clamp",
+  "description": "Use when a font size should scale smoothly between two viewport widths with CSS clamp().",
+  "category": "design",
+  "category_title": "Design",
+  "path": "skills/design/fluid-type-clamp/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/design/fluid-type-clamp/SKILL.md"
+ },
+ {
+  "name": "focus-ring-audit",
+  "description": "Use when CSS focus rules may remove the keyboard focus indicator without a replacement.",
+  "category": "design",
+  "category_title": "Design",
+  "path": "skills/design/focus-ring-audit/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/design/focus-ring-audit/SKILL.md"
+ },
+ {
+  "name": "image-size-budget",
+  "description": "Use when you need to estimate an image's encoded file size from its pixel dimensions, or the maximum resolution that fits a byte budget such as an email attachment, web hero or app-store limit.",
+  "category": "design",
+  "category_title": "Design",
+  "path": "skills/design/image-size-budget/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/design/image-size-budget/SKILL.md"
+ },
+ {
+  "name": "line-height-rhythm",
+  "description": "Use when setting line-heights so every text size in a UI sits on the same baseline grid.",
+  "category": "design",
+  "category_title": "Design",
+  "path": "skills/design/line-height-rhythm/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/design/line-height-rhythm/SKILL.md"
+ },
+ {
+  "name": "reduced-motion-audit",
+  "description": "Use when CSS animations or transitions may ignore the user's prefers-reduced-motion setting.",
+  "category": "design",
+  "category_title": "Design",
+  "path": "skills/design/reduced-motion-audit/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/design/reduced-motion-audit/SKILL.md"
+ },
+ {
+  "name": "shadow-elevation-tokens",
+  "description": "Use when a UI needs a consistent set of box-shadow elevation levels as CSS custom properties instead of ad-hoc shadows copied between components.",
+  "category": "design",
+  "category_title": "Design",
+  "path": "skills/design/shadow-elevation-tokens/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/design/shadow-elevation-tokens/SKILL.md"
+ },
+ {
+  "name": "svg-icon-audit",
+  "description": "Use when checking an SVG icon set for inline hazards before using it in a site or component library: viewBox drift, hardcoded colors, ids, external refs.",
+  "category": "design",
+  "category_title": "Design",
+  "path": "skills/design/svg-icon-audit/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/design/svg-icon-audit/SKILL.md"
+ },
+ {
+  "name": "tap-target-size-audit",
+  "description": "Use when CSS rules for buttons or links need checking against 44px tap targets.",
+  "category": "design",
+  "category_title": "Design",
+  "path": "skills/design/tap-target-size-audit/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/design/tap-target-size-audit/SKILL.md"
+ },
+ {
+  "name": "type-scale-generator",
+  "description": "Use when a UI needs a consistent type scale and the sizes are currently picked by eye. Generates a modular scale from a base size and ratio as CSS custom properties plus a px/rem table with line heights.",
+  "category": "design",
+  "category_title": "Design",
+  "path": "skills/design/type-scale-generator/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/design/type-scale-generator/SKILL.md"
+ },
+ {
+  "name": "backup-retention-math",
+  "description": "Use when checking how many restore points a GFS backup policy actually keeps.",
+  "category": "devops",
+  "category_title": "DevOps",
+  "path": "skills/devops/backup-retention-math/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/devops/backup-retention-math/SKILL.md"
+ },
+ {
+  "name": "ceremony-rotator-schedule",
+  "description": "Use when a recurring duty (on-call, notes-taker, demo) must rotate fairly across people with blackout weeks.",
+  "category": "devops",
+  "category_title": "DevOps",
+  "path": "skills/devops/ceremony-rotator-schedule/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/devops/ceremony-rotator-schedule/SKILL.md"
+ },
+ {
+  "name": "compose-healthcheck-audit",
+  "description": "Use when a docker-compose file has services without healthchecks or with intervals and start periods that will never report unhealthy, and you want them listed.",
+  "category": "devops",
+  "category_title": "DevOps",
+  "path": "skills/devops/compose-healthcheck-audit/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/devops/compose-healthcheck-audit/SKILL.md"
+ },
+ {
+  "name": "crontab-schedule-audit",
+  "description": "Use when a crontab must be reviewed before a migration, handover or schedule change - finds jobs that fire too often, never fire, share a schedule, run on weekends or outside allowed hours, or break on an unescaped percent sign.",
+  "category": "devops",
+  "category_title": "DevOps",
+  "path": "skills/devops/crontab-schedule-audit/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/devops/crontab-schedule-audit/SKILL.md"
+ },
+ {
+  "name": "dns-ttl-rollover",
+  "description": "Use when planning a DNS record change and needing the lower-TTL wait before cutover.",
+  "category": "devops",
+  "category_title": "DevOps",
+  "path": "skills/devops/dns-ttl-rollover/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/devops/dns-ttl-rollover/SKILL.md"
+ },
+ {
+  "name": "dockerignore-audit",
+  "description": "Use when a Docker build context may be shipping .git, .env, node_modules or keys because .dockerignore is missing or incomplete. Checks ignore rules against sensitive and heavy paths and shows which candidate files would be sent.",
+  "category": "devops",
+  "category_title": "DevOps",
+  "path": "skills/devops/dockerignore-audit/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/devops/dockerignore-audit/SKILL.md"
+ },
+ {
+  "name": "log-redaction-scan",
+  "description": "Use when sharing a log or debug file and it may contain emails, card numbers, tokens or internal IPs.",
+  "category": "devops",
+  "category_title": "DevOps",
+  "path": "skills/devops/log-redaction-scan/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/devops/log-redaction-scan/SKILL.md"
+ },
+ {
+  "name": "log-volume-forecast",
+  "description": "Use when sizing disk for log retention from events per second and line size.",
+  "category": "devops",
+  "category_title": "DevOps",
+  "path": "skills/devops/log-volume-forecast/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/devops/log-volume-forecast/SKILL.md"
+ },
+ {
+  "name": "nginx-config-lint",
+  "description": "Use when an nginx config passes nginx -t but routes wrong — location precedence, proxy_pass URI semantics, add_header inheritance, duplicate server_name.",
+  "category": "devops",
+  "category_title": "DevOps",
+  "path": "skills/devops/nginx-config-lint/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/devops/nginx-config-lint/SKILL.md"
+ },
+ {
+  "name": "ssh-config-audit",
+  "description": "Use when an ~/.ssh/config has grown by hand and you need to catch duplicate Host blocks, Host * ordering traps, bad ports and missing keys. Parses the file read-only and reports each finding with its line number.",
+  "category": "devops",
+  "category_title": "DevOps",
+  "path": "skills/devops/ssh-config-audit/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/devops/ssh-config-audit/SKILL.md"
+ },
+ {
+  "name": "systemd-unit-lint",
+  "description": "Use when reviewing systemd .service unit files and you want to catch missing ExecStart, oneshot restart loops, root services and absent hardening flags.",
+  "category": "devops",
+  "category_title": "DevOps",
+  "path": "skills/devops/systemd-unit-lint/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/devops/systemd-unit-lint/SKILL.md"
+ },
+ {
+  "name": "attendance-threshold-check",
+  "description": "Use when a student attendance log needs percentages flagged against a minimum target.",
+  "category": "education",
+  "category_title": "Education",
+  "path": "skills/education/attendance-threshold-check/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/education/attendance-threshold-check/SKILL.md"
+ },
+ {
+  "name": "cloze-deletion-picker",
+  "description": "Use when making Anki cloze cards from a sentence and deciding which word to blank out.",
+  "category": "education",
+  "category_title": "Education",
+  "path": "skills/education/cloze-deletion-picker/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/education/cloze-deletion-picker/SKILL.md"
+ },
+ {
+  "name": "exam-countdown-review",
+  "description": "Use when a fixed exam date and item count must be turned into a daily new-item pace and spaced review days.",
+  "category": "education",
+  "category_title": "Education",
+  "path": "skills/education/exam-countdown-review/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/education/exam-countdown-review/SKILL.md"
+ },
+ {
+  "name": "exam-study-plan",
+  "description": "Use when you have a fixed exam date and a syllabus to cover, and need a study schedule that uses retrieval practice instead of rereading. Builds a dated plan with spaced reviews, practice-test checkpoints and a triage rule for falling behind.",
+  "category": "education",
+  "category_title": "Education",
+  "path": "skills/education/exam-study-plan/SKILL.md",
+  "has_script": false,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/education/exam-study-plan/SKILL.md"
+ },
+ {
+  "name": "final-grade-needed",
+  "description": "Use when a student asks what score they need on the final exam or last assignment to reach a target course grade.",
+  "category": "education",
+  "category_title": "Education",
+  "path": "skills/education/final-grade-needed/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/education/final-grade-needed/SKILL.md"
+ },
+ {
+  "name": "flashcard-spacing-schedule",
+  "description": "Use when you need the spaced-repetition intervals for a flashcard from its recall quality scores, or want to see how the SM-2 algorithm's ease factor and intervals evolve before implementing or tuning it.",
+  "category": "education",
+  "category_title": "Education",
+  "path": "skills/education/flashcard-spacing-schedule/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/education/flashcard-spacing-schedule/SKILL.md"
+ },
+ {
+  "name": "glossary-from-source",
+  "description": "Use when a document, codebase or specification uses domain terms inconsistently and readers keep asking what a word means. Extracts every term that needs defining from the source itself, writes one-line definitions with the evidence location, and flags conflicts.",
+  "category": "education",
+  "category_title": "Education",
+  "path": "skills/education/glossary-from-source/SKILL.md",
+  "has_script": false,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/education/glossary-from-source/SKILL.md"
+ },
+ {
+  "name": "grade-curve-compare",
+  "description": "Use when a class's raw exam scores need to be compared under different curves and you want the resulting letter-grade distribution side by side.",
+  "category": "education",
+  "category_title": "Education",
+  "path": "skills/education/grade-curve-compare/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/education/grade-curve-compare/SKILL.md"
+ },
+ {
+  "name": "inter-rater-kappa",
+  "description": "Use when two people rated the same items and you need agreement beyond raw percentage.",
+  "category": "education",
+  "category_title": "Education",
+  "path": "skills/education/inter-rater-kappa/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/education/inter-rater-kappa/SKILL.md"
+ },
+ {
+  "name": "item-difficulty-discrimination",
+  "description": "Use when a multiple-choice or true/false item's pass rate and discrimination need checking before reuse.",
+  "category": "education",
+  "category_title": "Education",
+  "path": "skills/education/item-difficulty-discrimination/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/education/item-difficulty-discrimination/SKILL.md"
+ },
+ {
+  "name": "misconception-quiz-builder",
+  "description": "Use when you need a diagnostic quiz that reveals what a learner misunderstands, rather than a quiz that only checks recall. Builds multiple-choice items whose distractors come from predictable errors in the material.",
+  "category": "education",
+  "category_title": "Education",
+  "path": "skills/education/misconception-quiz-builder/SKILL.md",
+  "has_script": false,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/education/misconception-quiz-builder/SKILL.md"
+ },
+ {
+  "name": "quiz-shuffle-copies",
+  "description": "Use when you need multiple shuffled copies of a multiple-choice quiz with per-copy answer keys from a CSV of questions.",
+  "category": "education",
+  "category_title": "Education",
+  "path": "skills/education/quiz-shuffle-copies/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/education/quiz-shuffle-copies/SKILL.md"
+ },
+ {
+  "name": "review-schedule-builder",
+  "description": "Use when a list of study topics with confidence levels and an exam date needs a spaced review calendar. Schedules expanding intervals per topic from mastery, capped by the exam date, and prints a date-by-date plan.",
+  "category": "education",
+  "category_title": "Education",
+  "path": "skills/education/review-schedule-builder/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/education/review-schedule-builder/SKILL.md"
+ },
+ {
+  "name": "rubric-grader-reconcile",
+  "description": "Use when two or more graders scored the same students on a rubric and you need per-student means, grader spread, and a bias-adjusted score before releasing grades.",
+  "category": "education",
+  "category_title": "Education",
+  "path": "skills/education/rubric-grader-reconcile/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/education/rubric-grader-reconcile/SKILL.md"
+ },
+ {
+  "name": "rubric-score-normalize",
+  "description": "Use when combining weighted rubric criteria into a normalized total score and grade.",
+  "category": "education",
+  "category_title": "Education",
+  "path": "skills/education/rubric-score-normalize/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/education/rubric-score-normalize/SKILL.md"
+ },
+ {
+  "name": "syllabus-time-budget",
+  "description": "Use when a course syllabus needs a realistic weekly study-hour estimate.",
+  "category": "education",
+  "category_title": "Education",
+  "path": "skills/education/syllabus-time-budget/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/education/syllabus-time-budget/SKILL.md"
+ },
+ {
+  "name": "battery-runtime-estimate",
+  "description": "Use when a battery bank, power station, UPS or laptop needs a runtime estimate under a known load, or a recharge time at a known charger wattage. Applies a usable-capacity cutoff and conversion efficiency.",
+  "category": "engineering",
+  "category_title": "Engineering",
+  "path": "skills/engineering/battery-runtime-estimate/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/engineering/battery-runtime-estimate/SKILL.md"
+ },
+ {
+  "name": "beam-deflection-check",
+  "description": "Use when checking a steel or wood beam's maximum deflection against a span/360 (or custom) serviceability limit from span, load, E and I.",
+  "category": "engineering",
+  "category_title": "Engineering",
+  "path": "skills/engineering/beam-deflection-check/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/engineering/beam-deflection-check/SKILL.md"
+ },
+ {
+  "name": "bolt-torque-clamp",
+  "description": "Use when you need the tightening torque and clamp load for a metric steel bolt of a given size and grade.",
+  "category": "engineering",
+  "category_title": "Engineering",
+  "path": "skills/engineering/bolt-torque-clamp/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/engineering/bolt-torque-clamp/SKILL.md"
+ },
+ {
+  "name": "cut-list-planner",
+  "description": "Use when a build or woodworking job needs a cut list laid out across fixed-length stock. Packs parts greedily, accounts for saw kerf, and reports boards used and waste.",
+  "category": "engineering",
+  "category_title": "Engineering",
+  "path": "skills/engineering/cut-list-planner/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/engineering/cut-list-planner/SKILL.md"
+ },
+ {
+  "name": "gear-ratio-speed",
+  "description": "Use when a gear train's ratio, output speed, or torque multiplier needs calculating.",
+  "category": "engineering",
+  "category_title": "Engineering",
+  "path": "skills/engineering/gear-ratio-speed/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/engineering/gear-ratio-speed/SKILL.md"
+ },
+ {
+  "name": "heatsink-thermal-resistance",
+  "description": "Use when sizing a passive plate heat sink for a component and you need an estimated sink temperature and margin against the junction limit before buying a part.",
+  "category": "engineering",
+  "category_title": "Engineering",
+  "path": "skills/engineering/heatsink-thermal-resistance/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/engineering/heatsink-thermal-resistance/SKILL.md"
+ },
+ {
+  "name": "led-current-resistor",
+  "description": "Use when wiring an LED and you need the series resistor value and wattage.",
+  "category": "engineering",
+  "category_title": "Engineering",
+  "path": "skills/engineering/led-current-resistor/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/engineering/led-current-resistor/SKILL.md"
+ },
+ {
+  "name": "oring-compression-fill",
+  "description": "Use when sizing an O-ring seal in a gland to check squeeze and groove fill.",
+  "category": "engineering",
+  "category_title": "Engineering",
+  "path": "skills/engineering/oring-compression-fill/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/engineering/oring-compression-fill/SKILL.md"
+ },
+ {
+  "name": "pcb-trace-current",
+  "description": "Use when sizing a PCB trace or plane for a current and checking how wide the copper must be for a given temperature rise.",
+  "category": "engineering",
+  "category_title": "Engineering",
+  "path": "skills/engineering/pcb-trace-current/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/engineering/pcb-trace-current/SKILL.md"
+ },
+ {
+  "name": "pipe-flow-check",
+  "description": "Use when sizing or checking a liquid pipe run: velocity, Reynolds number, Darcy friction factor and head loss from diameter, flow and length.",
+  "category": "engineering",
+  "category_title": "Engineering",
+  "path": "skills/engineering/pipe-flow-check/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/engineering/pipe-flow-check/SKILL.md"
+ },
+ {
+  "name": "pt100-temperature-conversion",
+  "description": "Use when a Pt100 RTD resistance reading in ohms must be converted to a temperature in Celsius, or a target Celsius value must be turned into the expected Pt100 resistance.",
+  "category": "engineering",
+  "category_title": "Engineering",
+  "path": "skills/engineering/pt100-temperature-conversion/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/engineering/pt100-temperature-conversion/SKILL.md"
+ },
+ {
+  "name": "pulley-belt-length",
+  "description": "Use when sizing an open flat/V-belt between two pulleys of known pitch diameter and centre distance.",
+  "category": "engineering",
+  "category_title": "Engineering",
+  "path": "skills/engineering/pulley-belt-length/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/engineering/pulley-belt-length/SKILL.md"
+ },
+ {
+  "name": "screw-thread-engagement",
+  "description": "Use when deciding how deep a machine screw must thread into a tapped hole to hold reliably.",
+  "category": "engineering",
+  "category_title": "Engineering",
+  "path": "skills/engineering/screw-thread-engagement/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/engineering/screw-thread-engagement/SKILL.md"
+ },
+ {
+  "name": "solar-array-sizing",
+  "description": "Use when sizing a rooftop or off-grid PV array from daily energy use and peak sun hours.",
+  "category": "engineering",
+  "category_title": "Engineering",
+  "path": "skills/engineering/solar-array-sizing/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/engineering/solar-array-sizing/SKILL.md"
+ },
+ {
+  "name": "spring-rate-calculator",
+  "description": "Use when designing or checking a helical compression spring and you need its stiffness from wire diameter, coil diameter and active coil count.",
+  "category": "engineering",
+  "category_title": "Engineering",
+  "path": "skills/engineering/spring-rate-calculator/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/engineering/spring-rate-calculator/SKILL.md"
+ },
+ {
+  "name": "subnet-plan-check",
+  "description": "Use when an IP address plan exists as a spreadsheet and you must catch overlapping subnets before deploying it. Parses a CIDR list, detects overlaps and duplicates, and prints usable host counts per range.",
+  "category": "engineering",
+  "category_title": "Engineering",
+  "path": "skills/engineering/subnet-plan-check/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/engineering/subnet-plan-check/SKILL.md"
+ },
+ {
+  "name": "tolerance-stackup",
+  "description": "Use when mechanical or electrical dimensions must be checked against a spec and worst-case reasoning is too pessimistic or too optimistic. Computes worst-case and statistical (RSS) tolerance stack-ups from a dimension list and reports which one clears the spec limits.",
+  "category": "engineering",
+  "category_title": "Engineering",
+  "path": "skills/engineering/tolerance-stackup/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/engineering/tolerance-stackup/SKILL.md"
+ },
+ {
+  "name": "wire-voltage-drop",
+  "description": "Use when sizing an electrical wire run and checking voltage drop stays under a limit.",
+  "category": "engineering",
+  "category_title": "Engineering",
+  "path": "skills/engineering/wire-voltage-drop/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/engineering/wire-voltage-drop/SKILL.md"
+ },
+ {
+  "name": "baker-percent-scaler",
+  "description": "Use when a bread or cake recipe is written in baker's percentages and you need ingredient grams for a given flour weight, or vice versa.",
+  "category": "everyday",
+  "category_title": "Everyday",
+  "path": "skills/everyday/baker-percent-scaler/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/everyday/baker-percent-scaler/SKILL.md"
+ },
+ {
+  "name": "bill-dispute-letter",
+  "description": "Use when a bill, invoice or charge is wrong and a written dispute is needed that gets a refund or a correction. Assembles the evidence list, writes a short factual letter stating the amount and the remedy, and sets a follow-up date.",
+  "category": "everyday",
+  "category_title": "Everyday",
+  "path": "skills/everyday/bill-dispute-letter/SKILL.md",
+  "has_script": false,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/everyday/bill-dispute-letter/SKILL.md"
+ },
+ {
+  "name": "car-keep-or-replace",
+  "description": "Use when a repair quote must be compared against buying a newer car over a fixed number of years.",
+  "category": "everyday",
+  "category_title": "Everyday",
+  "path": "skills/everyday/car-keep-or-replace/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/everyday/car-keep-or-replace/SKILL.md"
+ },
+ {
+  "name": "coffee-brew-ratio",
+  "description": "Use when scaling a coffee recipe to a target yield or checking its brew ratio.",
+  "category": "everyday",
+  "category_title": "Everyday",
+  "path": "skills/everyday/coffee-brew-ratio/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/everyday/coffee-brew-ratio/SKILL.md"
+ },
+ {
+  "name": "fuel-trip-cost",
+  "description": "Use when a car trip needs a fuel cost estimate, a per-person split, or a comparison with tolls included. Uses distance, consumption in litres per 100 km and fuel price.",
+  "category": "everyday",
+  "category_title": "Everyday",
+  "path": "skills/everyday/fuel-trip-cost/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/everyday/fuel-trip-cost/SKILL.md"
+ },
+ {
+  "name": "home-inventory-ledger",
+  "description": "Use when you need a household record of expensive items, serial numbers, warranty end dates and receipts that survives a move, a theft claim or an insurance form. Turns a bag of receipts into a sorted ledger with expiry alerts.",
+  "category": "everyday",
+  "category_title": "Everyday",
+  "path": "skills/everyday/home-inventory-ledger/SKILL.md",
+  "has_script": false,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/everyday/home-inventory-ledger/SKILL.md"
+ },
+ {
+  "name": "loan-extra-payment",
+  "description": "Use when deciding whether paying extra each month on a loan is worth it and how much it saves.",
+  "category": "everyday",
+  "category_title": "Everyday",
+  "path": "skills/everyday/loan-extra-payment/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/everyday/loan-extra-payment/SKILL.md"
+ },
+ {
+  "name": "moving-box-estimate",
+  "description": "Use when a moving or storage list needs an estimate of boxes by size and weight.",
+  "category": "everyday",
+  "category_title": "Everyday",
+  "path": "skills/everyday/moving-box-estimate/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/everyday/moving-box-estimate/SKILL.md"
+ },
+ {
+  "name": "office-metadata-scrubber",
+  "description": "Use when a .docx or .xlsx must go out without tracked changes, comments or author names.",
+  "category": "everyday",
+  "category_title": "Everyday",
+  "path": "skills/everyday/office-metadata-scrubber/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/everyday/office-metadata-scrubber/SKILL.md"
+ },
+ {
+  "name": "paint-coverage-estimate",
+  "description": "Use when estimating how much paint a room needs from its dimensions and openings.",
+  "category": "everyday",
+  "category_title": "Everyday",
+  "path": "skills/everyday/paint-coverage-estimate/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/everyday/paint-coverage-estimate/SKILL.md"
+ },
+ {
+  "name": "plant-watering-schedule",
+  "description": "Use when several houseplants have different watering intervals and you need a single calendar of which plants to water on which day.",
+  "category": "everyday",
+  "category_title": "Everyday",
+  "path": "skills/everyday/plant-watering-schedule/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/everyday/plant-watering-schedule/SKILL.md"
+ },
+ {
+  "name": "rain-catchment-yield",
+  "description": "Use when a roof area and annual rainfall must be turned into harvested rainwater litres and compared with daily water use.",
+  "category": "everyday",
+  "category_title": "Everyday",
+  "path": "skills/everyday/rain-catchment-yield/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/everyday/rain-catchment-yield/SKILL.md"
+ },
+ {
+  "name": "recipe-scale-convert",
+  "description": "Use when a recipe must be scaled for a different serving count or pan batch. Multiplies leading ingredient quantities exactly as fractions, leaving method and non-numeric lines untouched.",
+  "category": "everyday",
+  "category_title": "Everyday",
+  "path": "skills/everyday/recipe-scale-convert/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/everyday/recipe-scale-convert/SKILL.md"
+ },
+ {
+  "name": "recurring-charge-detector",
+  "description": "Use when a bank or card statement export needs to become a list of subscriptions, and you want the ones you forgot plus any price creep or double charges. Groups transactions by merchant, detects periodic billing, and totals the monthly burn.",
+  "category": "everyday",
+  "category_title": "Everyday",
+  "path": "skills/everyday/recurring-charge-detector/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/everyday/recurring-charge-detector/SKILL.md"
+ },
+ {
+  "name": "restaurant-bill-split",
+  "description": "Use when a group dinner bill lists items and who shared each one and you need a fair per-person total with tip and tax.",
+  "category": "everyday",
+  "category_title": "Everyday",
+  "path": "skills/everyday/restaurant-bill-split/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/everyday/restaurant-bill-split/SKILL.md"
+ },
+ {
+  "name": "timezone-meeting-window",
+  "description": "Use when people in several time zones need a recurring meeting and you want the start times that fall inside everyone's business hours, or the least-bad compromise when no slot fits.",
+  "category": "everyday",
+  "category_title": "Everyday",
+  "path": "skills/everyday/timezone-meeting-window/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/everyday/timezone-meeting-window/SKILL.md"
+ },
+ {
+  "name": "tire-pressure-temperature",
+  "description": "Use when adjusting cold tire pressure for a different ambient temperature than the placard specifies.",
+  "category": "everyday",
+  "category_title": "Everyday",
+  "path": "skills/everyday/tire-pressure-temperature/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/everyday/tire-pressure-temperature/SKILL.md"
+ },
+ {
+  "name": "unit-price-compare",
+  "description": "Use when grocery or supplier prices are in different pack sizes and units and you need the true cheapest per unit.",
+  "category": "everyday",
+  "category_title": "Everyday",
+  "path": "skills/everyday/unit-price-compare/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/everyday/unit-price-compare/SKILL.md"
+ },
+ {
+  "name": "utility-bill-compare",
+  "description": "Use when comparing utility bills across periods and you need usage per day, unit price and which jumps are real rather than billing-day noise.",
+  "category": "everyday",
+  "category_title": "Everyday",
+  "path": "skills/everyday/utility-bill-compare/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/everyday/utility-bill-compare/SKILL.md"
+ },
+ {
+  "name": "warranty-expiry-tracker",
+  "description": "Use when purchase records need warranty expiry dates and a list of items whose cover ends soon. Computes expiry as purchase date plus months (month-end safe) and lists expiring, expiring today and expired items by date.",
+  "category": "everyday",
+  "category_title": "Everyday",
+  "path": "skills/everyday/warranty-expiry-tracker/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/everyday/warranty-expiry-tracker/SKILL.md"
+ },
+ {
+  "name": "attack-dpr-calculator",
+  "description": "Use when comparing D&D 5e attack options by average damage per round with advantage and crits.",
+  "category": "games",
+  "category_title": "Games",
+  "path": "skills/games/attack-dpr-calculator/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/games/attack-dpr-calculator/SKILL.md"
+ },
+ {
+  "name": "board-game-balance-sim",
+  "description": "Use when checking whether a board game's factions or decks are balanced by simulating matches.",
+  "category": "games",
+  "category_title": "Games",
+  "path": "skills/games/board-game-balance-sim/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/games/board-game-balance-sim/SKILL.md"
+ },
+ {
+  "name": "card-draw-probability",
+  "description": "Use when you need the exact probability of drawing at least one copy of a card within an opening hand or N draws, without replacement, for deck building or rules questions.",
+  "category": "games",
+  "category_title": "Games",
+  "path": "skills/games/card-draw-probability/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/games/card-draw-probability/SKILL.md"
+ },
+ {
+  "name": "crafting-recipe-tree",
+  "description": "Use when expanding a crafting recipe into total raw materials for N items.",
+  "category": "games",
+  "category_title": "Games",
+  "path": "skills/games/crafting-recipe-tree/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/games/crafting-recipe-tree/SKILL.md"
+ },
+ {
+  "name": "dice-probability-exact",
+  "description": "Use when you need exact dice or random-table probabilities for game design, balance work or a rules question instead of a brute-force simulation. Computes the full probability distribution of a dice expression with rational arithmetic and reports mean, spread and tail odds.",
+  "category": "games",
+  "category_title": "Games",
+  "path": "skills/games/dice-probability-exact/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/games/dice-probability-exact/SKILL.md"
+ },
+ {
+  "name": "frame-budget-breakdown",
+  "description": "Use when per-system millisecond costs must be checked against a target frame rate to find what is eating the frame budget.",
+  "category": "games",
+  "category_title": "Games",
+  "path": "skills/games/frame-budget-breakdown/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/games/frame-budget-breakdown/SKILL.md"
+ },
+ {
+  "name": "hex-map-distance",
+  "description": "Use when a tabletop or strategy map uses hexes and you need exact axial-hex distance or the shortest path around blocked hexes.",
+  "category": "games",
+  "category_title": "Games",
+  "path": "skills/games/hex-map-distance/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/games/hex-map-distance/SKILL.md"
+ },
+ {
+  "name": "initiative-order-sort",
+  "description": "Use when a tabletop combat needs combatants sorted into initiative order from d20 rolls and modifiers, with deterministic tie-breaking printed as a turn table.",
+  "category": "games",
+  "category_title": "Games",
+  "path": "skills/games/initiative-order-sort/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/games/initiative-order-sort/SKILL.md"
+ },
+ {
+  "name": "loot-table-odds",
+  "description": "Use when a game's loot table needs real drop rates, expected pulls to a target chance, or expected value per pull. Converts item weights into probabilities, 1-in-N odds, pull counts for 50/90/99% and EV from optional value column.",
+  "category": "games",
+  "category_title": "Games",
+  "path": "skills/games/loot-table-odds/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/games/loot-table-odds/SKILL.md"
+ },
+ {
+  "name": "playtest-feedback-synthesis",
+  "description": "Use when a playtest produced messy notes from several players and you need decisions, not a pile of opinions. Clusters feedback by which system it touches, separates signal from taste, and outputs a ranked change list with evidence.",
+  "category": "games",
+  "category_title": "Games",
+  "path": "skills/games/playtest-feedback-synthesis/SKILL.md",
+  "has_script": false,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/games/playtest-feedback-synthesis/SKILL.md"
+ },
+ {
+  "name": "point-buy-budget",
+  "description": "Use when building a D&D-style character with point buy and you need the cost of an ability array or whether it fits the budget.",
+  "category": "games",
+  "category_title": "Games",
+  "path": "skills/games/point-buy-budget/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/games/point-buy-budget/SKILL.md"
+ },
+ {
+  "name": "speedrun-split-delta",
+  "description": "Use when a speedrun's split times need comparing against a personal best, segment by segment.",
+  "category": "games",
+  "category_title": "Games",
+  "path": "skills/games/speedrun-split-delta/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/games/speedrun-split-delta/SKILL.md"
+ },
+ {
+  "name": "weighted-encounter-table",
+  "description": "Use when a tabletop session needs a weighted random encounter table built from a CSV and rolled reproducibly with a seed.",
+  "category": "games",
+  "category_title": "Games",
+  "path": "skills/games/weighted-encounter-table/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/games/weighted-encounter-table/SKILL.md"
+ },
+ {
+  "name": "wordle-elimination-score",
+  "description": "Use when ranking Wordle guesses by how many candidate answers each feedback pattern leaves.",
+  "category": "games",
+  "category_title": "Games",
+  "path": "skills/games/wordle-elimination-score/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/games/wordle-elimination-score/SKILL.md"
+ },
+ {
+  "name": "xp-level-curve",
+  "description": "Use when a game needs an XP-per-level table or an XP-to-level lookup.",
+  "category": "games",
+  "category_title": "Games",
+  "path": "skills/games/xp-level-curve/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/games/xp-level-curve/SKILL.md"
+ },
+ {
+  "name": "bcrypt-cost-calibrator",
+  "description": "Use when choosing or re-tuning the bcrypt work factor so login hashing takes a target time on your hardware now and in a few years.",
+  "category": "security",
+  "category_title": "Security",
+  "path": "skills/security/bcrypt-cost-calibrator/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/security/bcrypt-cost-calibrator/SKILL.md"
+ },
+ {
+  "name": "cookie-attribute-check",
+  "description": "Use when Set-Cookie headers need auditing for Secure, HttpOnly and SameSite flags.",
+  "category": "security",
+  "category_title": "Security",
+  "path": "skills/security/cookie-attribute-check/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/security/cookie-attribute-check/SKILL.md"
+ },
+ {
+  "name": "cors-origin-check",
+  "description": "Use when reviewing a response's CORS headers for wildcard, reflected-origin or credentialed misconfigurations.",
+  "category": "security",
+  "category_title": "Security",
+  "path": "skills/security/cors-origin-check/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/security/cors-origin-check/SKILL.md"
+ },
+ {
+  "name": "email-auth-record-check",
+  "description": "Use when a domain's SPF, DMARC and MX records need checking after a mail provider change, when mail lands in spam or fails SPF with permerror, or when you need to know whether the domain can be spoofed.",
+  "category": "security",
+  "category_title": "Security",
+  "path": "skills/security/email-auth-record-check/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/security/email-auth-record-check/SKILL.md"
+ },
+ {
+  "name": "firewall-rule-shadow",
+  "description": "Use when auditing a first-match firewall ruleset for rules that can never match.",
+  "category": "security",
+  "category_title": "Security",
+  "path": "skills/security/firewall-rule-shadow/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/security/firewall-rule-shadow/SKILL.md"
+ },
+ {
+  "name": "gha-workflow-injection-audit",
+  "description": "Use when GitHub Actions workflows need a security review - script injection through ${{ }} expressions, pull_request_target running fork code, third-party actions on movable tags, or an over-privileged GITHUB_TOKEN.",
+  "category": "security",
+  "category_title": "Security",
+  "path": "skills/security/gha-workflow-injection-audit/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/security/gha-workflow-injection-audit/SKILL.md"
+ },
+ {
+  "name": "hash-algorithm-audit",
+  "description": "Use when scanning source code for weak hash and cipher usage (MD5, SHA-1, DES, RC4).",
+  "category": "security",
+  "category_title": "Security",
+  "path": "skills/security/hash-algorithm-audit/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/security/hash-algorithm-audit/SKILL.md"
+ },
+ {
+  "name": "jwt-inspect-unverified",
+  "description": "Use when you hold a JWT and need to see its header, claims and expiry without a debugger or online decoder — no signature check.",
+  "category": "security",
+  "category_title": "Security",
+  "path": "skills/security/jwt-inspect-unverified/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/security/jwt-inspect-unverified/SKILL.md"
+ },
+ {
+  "name": "password-policy-score",
+  "description": "Use when reviewing an organisation's password rules, not individual passwords, and you need a score plus the specific weaknesses such as short minimum length, no lockout or no MFA.",
+  "category": "security",
+  "category_title": "Security",
+  "path": "skills/security/password-policy-score/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/security/password-policy-score/SKILL.md"
+ },
+ {
+  "name": "permission-bit-audit",
+  "description": "Use when a server or repo tree may have world-writable files, setuid binaries or world-readable secrets.",
+  "category": "security",
+  "category_title": "Security",
+  "path": "skills/security/permission-bit-audit/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/security/permission-bit-audit/SKILL.md"
+ },
+ {
+  "name": "secret-rotation-runbook",
+  "description": "Use when a credential is exposed, an employee leaves, or a key hits its rotation date and you must swap it without an outage. Builds an ordered rotation plan with dependency checks, verification commands and a rollback point per step.",
+  "category": "security",
+  "category_title": "Security",
+  "path": "skills/security/secret-rotation-runbook/SKILL.md",
+  "has_script": false,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/security/secret-rotation-runbook/SKILL.md"
+ },
+ {
+  "name": "security-header-check",
+  "description": "Use when reviewing a web app's response headers for missing HSTS, weak CSP, bad CORS or cookie flags. Checks a saved header dump or live URL and prints PASS/WARN/FAIL per header with a summary.",
+  "category": "security",
+  "category_title": "Security",
+  "path": "skills/security/security-header-check/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/security/security-header-check/SKILL.md"
+ },
+ {
+  "name": "ssh-key-inventory",
+  "description": "Use when auditing SSH authorized_keys or *.pub files for weak key types, small RSA moduli, duplicates and leaked private keys without running ssh-keygen.",
+  "category": "security",
+  "category_title": "Security",
+  "path": "skills/security/ssh-key-inventory/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/security/ssh-key-inventory/SKILL.md"
+ },
+ {
+  "name": "sudoers-rule-audit",
+  "description": "Use when a sudoers file must be audited for privilege escalation that a line-by-line read misses — rule order, NOPASSWD+SETENV, shell-escapable commands, wildcards.",
+  "category": "security",
+  "category_title": "Security",
+  "path": "skills/security/sudoers-rule-audit/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/security/sudoers-rule-audit/SKILL.md"
+ },
+ {
+  "name": "api-compatibility-review",
+  "description": "Use when a public API, SDK, CLI or webhook contract is about to change and clients may break. Diffs the contract from specs or code and classifies every change as additive, breaking or ambiguous before release.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/api-compatibility-review/SKILL.md",
+  "has_script": false,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/api-compatibility-review/SKILL.md"
+ },
+ {
+  "name": "commit-message-lint",
+  "description": "Use when commit messages need checking against length, imperative mood, and WIP rules.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/commit-message-lint/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/commit-message-lint/SKILL.md"
+ },
+ {
+  "name": "contiguous-partition-balance",
+  "description": "Use when ordered items must be split into k adjacent groups with sums as equal as possible, such as work batches or chapters.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/contiguous-partition-balance/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/contiguous-partition-balance/SKILL.md"
+ },
+ {
+  "name": "dependency-upgrade-triage",
+  "description": "Use when a lockfile bump or a renovate/dependabot PR lists dozens of upgrades and you must decide what is risky without reading every changelog. Ranks upgrades by breakage surface, verifies the lockfile diff, and produces a merge order.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/dependency-upgrade-triage/SKILL.md",
+  "has_script": false,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/dependency-upgrade-triage/SKILL.md"
+ },
+ {
+  "name": "env-var-audit",
+  "description": "Use when a project's environment variables are undocumented, inconsistently named, or when you need a trustworthy .env.example before shipping. Scans source files for env reads and diffs them against the documented example file.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/env-var-audit/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/env-var-audit/SKILL.md"
+ },
+ {
+  "name": "feature-flag-inventory",
+  "description": "Use when a codebase has accumulated feature flags and nobody knows which are safe to delete. Greps flag reads, classifies them by rollout state, and produces a removal list with the evidence for each decision.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/feature-flag-inventory/SKILL.md",
+  "has_script": false,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/feature-flag-inventory/SKILL.md"
+ },
+ {
+  "name": "http-cache-freshness",
+  "description": "Use when deciding whether a cached HTTP response is still fresh or how long it can be served stale given Cache-Control and Age headers.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/http-cache-freshness/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/http-cache-freshness/SKILL.md"
+ },
+ {
+  "name": "import-cycle-detector",
+  "description": "Use when you need to find circular import cycles among Python modules in a package or repo tree before untangling them.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/import-cycle-detector/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/import-cycle-detector/SKILL.md"
+ },
+ {
+  "name": "junit-flaky-detector",
+  "description": "Use when repeated CI runs produce different JUnit results and you need to identify flaky tests from the XML.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/junit-flaky-detector/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/junit-flaky-detector/SKILL.md"
+ },
+ {
+  "name": "license-header-audit",
+  "description": "Use when source files need checking for SPDX or copyright license headers before release.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/license-header-audit/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/license-header-audit/SKILL.md"
+ },
+ {
+  "name": "lockfile-drift-check",
+  "description": "Use when you need to know whether a dependency lockfile is in sync with its manifest before a build, so you catch stale pins and undeclared dependencies rather than discovering them in CI.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/lockfile-drift-check/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/lockfile-drift-check/SKILL.md"
+ },
+ {
+  "name": "migration-rollback-plan",
+  "description": "Use when a database or data migration must be deployable with a way back, and \"take a backup\" is the current rollback plan. Writes a step-by-step migration with a verification gate and a real rollback path per step.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/migration-rollback-plan/SKILL.md",
+  "has_script": false,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/migration-rollback-plan/SKILL.md"
+ },
+ {
+  "name": "rate-limit-token-bucket",
+  "description": "Use when sizing or debugging a token-bucket rate limiter and you need to know which requests get delayed and for how long.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/rate-limit-token-bucket/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/rate-limit-token-bucket/SKILL.md"
+ },
+ {
+  "name": "regex-backtracking-check",
+  "description": "Use when a regex from a user, config, log-parser or validator may hang on hostile input. Checks patterns for catastrophic backtracking shapes and probes them under a timeout.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/regex-backtracking-check/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/regex-backtracking-check/SKILL.md"
+ },
+ {
+  "name": "retry-backoff-schedule",
+  "description": "Use when designing or reviewing retry logic for an API client, queue consumer or job runner and you need the wait table, worst-case total and expected total delay for an exponential backoff with jitter.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/retry-backoff-schedule/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/retry-backoff-schedule/SKILL.md"
+ },
+ {
+  "name": "semver-bump-suggest",
+  "description": "Use when deciding the next semantic version from conventional commits since a tag.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/semver-bump-suggest/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/semver-bump-suggest/SKILL.md"
+ },
+ {
+  "name": "sql-index-candidate",
+  "description": "Use when a WHERE-filtered query is slow and you need to decide whether an index would help.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/sql-index-candidate/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/sql-index-candidate/SKILL.md"
+ },
+ {
+  "name": "stack-trace-fingerprint",
+  "description": "Use when a log file has many repeated Python tracebacks and you need them grouped by crash site instead of reading each one.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/stack-trace-fingerprint/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/stack-trace-fingerprint/SKILL.md"
+ },
+ {
+  "name": "string-edit-distance",
+  "description": "Use when two strings, names, gene sequences or user inputs need a similarity score or the exact edit script (insertions, deletions, substitutions) between them, as in fuzzy matching, typo detection or diff explanation.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/string-edit-distance/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/string-edit-distance/SKILL.md"
+ },
+ {
+  "name": "todo-age-report",
+  "description": "Use when a git repo's TODO and FIXME comments need ages from blame to find stale debt.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/todo-age-report/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/todo-age-report/SKILL.md"
+ },
+ {
+  "name": "webhook-signature-verify",
+  "description": "Use when checking an incoming HMAC webhook signature in constant time.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/webhook-signature-verify/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/webhook-signature-verify/SKILL.md"
+ },
+ {
+  "name": "acronym-first-use",
+  "description": "Use when checking that acronyms in docs are expanded at first mention.",
+  "category": "writing",
+  "category_title": "Writing",
+  "path": "skills/writing/acronym-first-use/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/writing/acronym-first-use/SKILL.md"
+ },
+ {
+  "name": "bare-number-audit",
+  "description": "Use when proofreading prose for numbers that end a clause with no unit, currency or comparison.",
+  "category": "writing",
+  "category_title": "Writing",
+  "path": "skills/writing/bare-number-audit/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/writing/bare-number-audit/SKILL.md"
+ },
+ {
+  "name": "changelog-from-commits",
+  "description": "Use when a release needs user-facing changelog notes from conventional commit subjects. Groups feat/fix/perf/docs into markdown sections and pulls breaking changes into their own section.",
+  "category": "writing",
+  "category_title": "Writing",
+  "path": "skills/writing/changelog-from-commits/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/writing/changelog-from-commits/SKILL.md"
+ },
+ {
+  "name": "dialogue-tag-ratio",
+  "description": "Use when fiction dialogue needs a count of speech-verb tags so over-tagged lines can be replaced with action beats.",
+  "category": "writing",
+  "category_title": "Writing",
+  "path": "skills/writing/dialogue-tag-ratio/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/writing/dialogue-tag-ratio/SKILL.md"
+ },
+ {
+  "name": "docs-tone-profile",
+  "description": "Use when documentation drifts in voice across pages, or a doc set must match a chosen register (tutorial, reference, apology note). Profiles the existing tone, compares pages, and rewrites the outliers to the dominant style.",
+  "category": "writing",
+  "category_title": "Writing",
+  "path": "skills/writing/docs-tone-profile/SKILL.md",
+  "has_script": false,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/writing/docs-tone-profile/SKILL.md"
+ },
+ {
+  "name": "headline-length-check",
+  "description": "Use when you have a batch of headlines or email subject lines and need the ones that are too long, verbless, or listicle-style flagged before publishing.",
+  "category": "writing",
+  "category_title": "Writing",
+  "path": "skills/writing/headline-length-check/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/writing/headline-length-check/SKILL.md"
+ },
+ {
+  "name": "hedging-language-audit",
+  "description": "Use when counting hedging and filler words that weaken a draft's claims.",
+  "category": "writing",
+  "category_title": "Writing",
+  "path": "skills/writing/hedging-language-audit/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/writing/hedging-language-audit/SKILL.md"
+ },
+ {
+  "name": "numeral-style-check",
+  "description": "Use when prose needs numerals checked against a style guide before publishing.",
+  "category": "writing",
+  "category_title": "Writing",
+  "path": "skills/writing/numeral-style-check/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/writing/numeral-style-check/SKILL.md"
+ },
+ {
+  "name": "passive-voice-scan",
+  "description": "Use when English prose such as a changelog, status update or technical post reads flat and you need the passive constructions listed with line numbers and a passive share that can gate a threshold.",
+  "category": "writing",
+  "category_title": "Writing",
+  "path": "skills/writing/passive-voice-scan/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/writing/passive-voice-scan/SKILL.md"
+ },
+ {
+  "name": "readability-grade-check",
+  "description": "Use when a draft needs a Flesch reading-ease score and US grade level before publishing.",
+  "category": "writing",
+  "category_title": "Writing",
+  "path": "skills/writing/readability-grade-check/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/writing/readability-grade-check/SKILL.md"
+ },
+ {
+  "name": "reading-time-estimate",
+  "description": "Use when a markdown article or talk draft needs a word count plus reading and speaking time, with code blocks counted separately.",
+  "category": "writing",
+  "category_title": "Writing",
+  "path": "skills/writing/reading-time-estimate/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/writing/reading-time-estimate/SKILL.md"
+ },
+ {
+  "name": "sentence-clarity-scan",
+  "description": "Use when prose (docs, READMEs, policies, articles) reads heavy and you need evidence about why before rewriting it. Measures sentence length, passive constructions, nominalisations and reading ease, and names the worst offenders by line.",
+  "category": "writing",
+  "category_title": "Writing",
+  "path": "skills/writing/sentence-clarity-scan/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/writing/sentence-clarity-scan/SKILL.md"
+ },
+ {
+  "name": "sentence-opener-variety",
+  "description": "Use when prose starts too many sentences with the same word and needs an opener audit.",
+  "category": "writing",
+  "category_title": "Writing",
+  "path": "skills/writing/sentence-opener-variety/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/writing/sentence-opener-variety/SKILL.md"
+ },
+ {
+  "name": "talk-time-budget",
+  "description": "Use when a talk or video script must fit a time limit and you need per-section spoken runtime.",
+  "category": "writing",
+  "category_title": "Writing",
+  "path": "skills/writing/talk-time-budget/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/writing/talk-time-budget/SKILL.md"
+ },
+ {
+  "name": "weasel-word-scan",
+  "description": "Use when a draft is padded with filler words, hedges or cliche phrases and you want line numbers and concrete replacements before editing.",
+  "category": "writing",
+  "category_title": "Writing",
+  "path": "skills/writing/weasel-word-scan/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/writing/weasel-word-scan/SKILL.md"
+ },
+ {
+  "name": "word-budget-per-section",
+  "description": "Use when a Markdown document's sections need word counts checked against budgets.",
+  "category": "writing",
+  "category_title": "Writing",
+  "path": "skills/writing/word-budget-per-section/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/writing/word-budget-per-section/SKILL.md"
+ }
+]
