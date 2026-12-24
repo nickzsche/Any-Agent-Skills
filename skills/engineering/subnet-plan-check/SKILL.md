@@ -65,6 +65,12 @@ entry:
 
 ```bash
 $ python3 scripts/subnet_plan.py examples/plan.csv
+name          cidr                usable  first            last             extra
+office-lan    10.0.1.0/24            254  10.0.1.1         10.0.1.254       vlan=10
+office-voice  10.0.1.128/25          126  10.0.1.129       10.0.1.254       vlan=20
+lab           10.0.2.0/24            254  10.0.2.1         10.0.2.254       vlan=30
+lab-b         10.0.2.0/24            254  10.0.2.1         10.0.2.254       vlan=30
+
 CONFLICTS
   OVERLAP    office-lan 10.0.1.0/24 and office-voice 10.0.1.128/25
   DUPLICATE  lab 10.0.2.0/24 and lab-b 10.0.2.0/24

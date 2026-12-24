@@ -65,7 +65,7 @@ def main() -> int:
     if not args.compose:
         ap.error("compose file path required")
     if not args.compose.exists():
-        print(f"error: {args.compose} not found", file=sys.stderr)
+        print(f"error: {args.compose}: No such file or directory", file=sys.stderr)
         return 2
     try:
         data = load(args.compose)

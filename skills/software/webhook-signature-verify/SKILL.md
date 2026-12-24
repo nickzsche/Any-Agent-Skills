@@ -54,16 +54,23 @@ are weak for MACs.
 
 ## Worked example
 
+Compute the expected signature independently first (OpenSSL, not this script), so the
+check is not grading itself:
+
 ```bash
-$ python3 scripts/verify_webhook.py --secret test-secret \
-    --payload '{"event":"ping"}' --signature sha256=1f6b... (computed below)
-VALID
+$ printf '%s' '{"event":"ping"}' | openssl dgst -sha256 -hmac test-secret
+SHA2-256(stdin)= 1948becfc8e40fd416f0431da9555961532a0de3b28a4e74200e91a0ead6c60d
 ```
 
-Compute the signature for the same payload:
+Then verify the delivery with the header value as the sender would send it:
 
 ```bash
-$ python3 -c "import hmac,hashlib; print(hmac.new(b'test-secret', b'{\"event\":\"ping\"}', hashlib.sha256).hexdigest())"
+$ python3 scripts/verify_webhook.py --secret test-secret --payload '{"event":"ping"}' --signature sha256=1948becfc8e40fd416f0431da9555961532a0de3b28a4e74200e91a0ead6c60d
+VALID
+$ python3 scripts/verify_webhook.py --secret test-secret --payload '{"event":"pong"}' --signature sha256=1948becfc8e40fd416f0431da9555961532a0de3b28a4e74200e91a0ead6c60d
+INVALID
+$ echo $?
+1
 ```
 
 Compare across cases: flipping the last hex digit, changing one byte of the

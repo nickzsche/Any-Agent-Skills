@@ -55,7 +55,7 @@ data/export.csv
   mojibake      : 3 repaired, 0 refused  'Ã¼rÃ¼n' -> 'ürün'
   delimiter     : ';'  columns: 7  rows: 120
   ragged rows   : line 88 (5 fields), line 92 (9 fields)
-  verdict       : FIXABLE
+  verdict       : BROKEN
 ```
 
 `verdict` is one of `OK`, `FIXABLE`, `BROKEN` (undecodable bytes or unfixable ragged rows).
@@ -68,18 +68,25 @@ double-encoded:
 
 ```bash
 $ python3 scripts/csv_doctor.py examples/broken.csv
-    encoding      : cp1252 (not valid UTF-8)
-    mojibake      : 1 repaired, 0 refused  'Ã¼rÃ¼n' -> 'ürün'
-    delimiter     : ','  columns: 3  rows: 4
-    verdict       : FIXABLE
+examples/broken.csv
+  encoding      : cp1252 (not valid UTF-8)
+  mojibake      : 1 repaired, 0 refused  'Ã¼rÃ¼n' -> 'ürün'
+  delimiter     : ','  columns: 3  rows: 4
+  verdict       : FIXABLE
 
 $ python3 scripts/csv_doctor.py examples/broken.csv --fix
 wrote examples/broken.fixed.csv (UTF-8, no BOM, LF)
+examples/broken.csv
+  encoding      : cp1252 (not valid UTF-8)
+  mojibake      : 1 repaired, 0 refused  'Ã¼rÃ¼n' -> 'ürün'
+  delimiter     : ','  columns: 3  rows: 4
+  verdict       : FIXABLE
 
 $ python3 scripts/csv_doctor.py examples/broken.fixed.csv
-    encoding      : utf-8-sig
-    delimiter     : ','  columns: 3  rows: 4
-    verdict       : OK
+examples/broken.fixed.csv
+  encoding      : utf-8
+  delimiter     : ','  columns: 3  rows: 4
+  verdict       : OK
 ```
 
 ## Failure cases

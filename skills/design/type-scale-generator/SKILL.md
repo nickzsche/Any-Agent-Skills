@@ -76,9 +76,20 @@ With a 16px base and the classic major-third ratio 1.25, levels -1..4:
 $ python3 scripts/type_scale.py --base 16 --ratio 1.25 --min -1 --max 4
 :root {
   --text-xs: 0.800rem;  /* 12.80px, lh 1.5 */
-  ...
+  --text-base: 1.000rem;  /* 16.00px, lh 1.5 */
+  --text-md: 1.250rem;  /* 20.00px, lh 1.35 */
+  --text-lg: 1.562rem;  /* 25.00px, lh 1.35 */
+  --text-xl: 1.953rem;  /* 31.25px, lh 1.35 */
   --text-2xl: 2.441rem;  /* 39.06px, lh 1.15 */
 }
+
+level  name    rem       px      line-height
+  -1  xs       0.800rem   12.80  1.5
+   0  base     1.000rem   16.00  1.5
+   1  md       1.250rem   20.00  1.35
+   2  lg       1.562rem   25.00  1.35
+   3  xl       1.953rem   31.25  1.35
+   4  2xl      2.441rem   39.06  1.15
 ```
 
 Paste the `:root` block into the stylesheet and replace hard-coded `font-size`

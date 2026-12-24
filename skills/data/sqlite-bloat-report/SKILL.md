@@ -27,7 +27,7 @@ Path to the database file (opened read-only, so it is safe on a live copy).
 
 1. Copy the file if the app is writing to it; the tool opens read-only but a
    mid-write snapshot can be inconsistent.
-2. Run `python3 scripts/sqlite_bloat.py app.db`.
+2. Run `python3 scripts/sqlite_bloat.py app.db` (try it on `examples/app.db` first).
 3. Compare `reclaimable_bytes` with the file size; if it is a large fraction,
    schedule a `VACUUM` (which needs free space equal to the file size).
 4. Look at the top tables: a big `logs` or `events` table is usually the
@@ -39,16 +39,16 @@ One summary line (file size, pages, free bytes) and a ranked table list.
 
 ## Worked example
 
-A test database with a 200-row table, half deleted, reports the big table
-first and a positive `reclaimable_bytes` equal to freelist pages × page size
-(see the self-test). On a real file:
+`examples/app.db` is a 66-page (1 KiB pages) file whose `events` table had 400
+rows, 250 of which were deleted. The freed pages stay in the freelist until a
+`VACUUM`, so more than half the file is reclaimable:
 
 ```bash
-$ python3 scripts/sqlite_bloat.py app.db --top 3
-File 4,198,400 B  pages 1025 x 4096  free 1,245,184 B (VACUUM reclaims)
-  events                                2,228,224 B
-  users                                   409,600 B
-  sessions                                 81,920 B
+$ python3 scripts/sqlite_bloat.py examples/app.db --top 3
+File 67,584 B  pages 66 x 1024  free 36,864 B (VACUUM reclaims)
+  events                                  23,552 B
+  users                                    3,072 B
+  sessions                                 3,072 B
 ```
 
 ## Failure cases

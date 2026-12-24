@@ -59,7 +59,9 @@ def detect_bytes(raw: bytes) -> dict:
 def decode(raw: bytes) -> tuple[str, str, int]:
     """Return (text, encoding_name, undecodable_byte_count)."""
     try:
-        return raw.decode("utf-8-sig"), "utf-8-sig", 0
+        text = raw.decode("utf-8-sig")
+        # report utf-8-sig only when the BOM is really there
+        return text, ("utf-8-sig" if raw.startswith(b"\xef\xbb\xbf") else "utf-8"), 0
     except UnicodeDecodeError:
         pass
     for enc in ("cp1252", "latin-1"):
@@ -133,7 +135,7 @@ def analyse(path: Path, forced_delim: str | None, max_rows: int | None) -> dict:
         verdict = "BROKEN"
     elif ragged or mojibake["refused"]:
         verdict = "BROKEN" if ragged else "FIXABLE"
-    elif mojibake["repaired"] or used_enc != "utf-8-sig":
+    elif mojibake["repaired"] or used_enc not in ("utf-8", "utf-8-sig"):
         verdict = "FIXABLE"
     else:
         verdict = "OK"
@@ -241,7 +243,7 @@ def self_test() -> int:
 
         fixed = write_fixed(messy, rep)
         rep2 = analyse(fixed, None, None)
-        assert rep2["encoding"] == "utf-8-sig", rep2
+        assert rep2["encoding"] == "utf-8", rep2  # write_fixed writes no BOM
         assert rep2["verdict"] == "OK", rep2
         assert "ürün" in fixed.read_bytes().decode("utf-8")
 
@@ -258,6 +260,7 @@ def self_test() -> int:
         rep = analyse(bom, None, None)
         assert rep["columns"] == 2, rep
         assert rep["bom"] == "utf-8-sig"
+        assert rep["encoding"] == "utf-8-sig", rep
 
         # semicolon delimiter sniffing
         semi = td / "semi.csv"

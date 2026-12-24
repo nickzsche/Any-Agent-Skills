@@ -58,7 +58,7 @@ services:
 ```
 
 ```bash
-$ python3 scripts/compose_healthcheck_audit.py compose.yaml
+$ python3 scripts/compose_healthcheck_audit.py examples/compose.yaml
 web                      OK
 db                       no start_period for a slow-starting image
 cache                    MISSING: no healthcheck
