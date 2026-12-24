@@ -675,6 +675,15 @@
   "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/devops/nginx-config-lint/SKILL.md"
  },
  {
+  "name": "oom-killer-log-triage",
+  "description": "Use when a process was \"Killed\", a container shows OOMKilled or exit code 137, or a kernel log has \"invoked oom-killer\", and you must find what used the memory and which limit was hit.",
+  "category": "devops",
+  "category_title": "DevOps",
+  "path": "skills/devops/oom-killer-log-triage/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/devops/oom-killer-log-triage/SKILL.md"
+ },
+ {
   "name": "ssh-config-audit",
   "description": "Use when an ~/.ssh/config has grown by hand and you need to catch duplicate Host blocks, Host * ordering traps, bad ports and missing keys. Parses the file read-only and reports each finding with its line number.",
   "category": "devops",
@@ -862,6 +871,15 @@
   "path": "skills/engineering/bolt-torque-clamp/SKILL.md",
   "has_script": true,
   "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/engineering/bolt-torque-clamp/SKILL.md"
+ },
+ {
+  "name": "can-dbc-signal-decode",
+  "description": "Use when CAN bus frames (candump logs) must be decoded into physical values with a DBC file, when decoded values look wrong or jump, or when a DBC written by hand needs a check of start bits, byte order and ids.",
+  "category": "engineering",
+  "category_title": "Engineering",
+  "path": "skills/engineering/can-dbc-signal-decode/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/engineering/can-dbc-signal-decode/SKILL.md"
  },
  {
   "name": "cut-list-planner",
