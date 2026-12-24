@@ -1,0 +1,8 @@
+src/app.py
+.env
+.git/config
+node_modules/react/index.js
+secrets/prod.key
+secrets/README.md
+debug.log
+pkg/__pycache__/x.pyc

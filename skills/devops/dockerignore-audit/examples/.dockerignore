@@ -1,0 +1,7 @@
+# deps and vcs
+.git
+node_modules/
+*.log
+secrets/
+!secrets/README.md
+**/__pycache__/
