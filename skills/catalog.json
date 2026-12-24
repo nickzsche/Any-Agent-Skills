@@ -1368,6 +1368,15 @@
   "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/security/hash-algorithm-audit/SKILL.md"
  },
  {
+  "name": "image-layer-leak-scan",
+  "description": "Use when a container image is about to be pushed or shared, or was already published, and you need to know whether it holds secrets - including files a later RUN rm deleted and build arguments kept in the image history.",
+  "category": "security",
+  "category_title": "Security",
+  "path": "skills/security/image-layer-leak-scan/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/security/image-layer-leak-scan/SKILL.md"
+ },
+ {
   "name": "jwt-inspect-unverified",
   "description": "Use when you hold a JWT and need to see its header, claims and expiry without a debugger or online decoder — no signature check.",
   "category": "security",
@@ -1537,6 +1546,15 @@
   "path": "skills/software/migration-rollback-plan/SKILL.md",
   "has_script": false,
   "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/migration-rollback-plan/SKILL.md"
+ },
+ {
+  "name": "pg-migration-lock-audit",
+  "description": "Use when PostgreSQL migration SQL will run on a table that is in use, and you need to know which statements will block reads or writes, rewrite the table or fail, and how to split them.",
+  "category": "software",
+  "category_title": "Software",
+  "path": "skills/software/pg-migration-lock-audit/SKILL.md",
+  "has_script": true,
+  "github_url": "https://github.com/nickzsche/Any-Agent-Skills/blob/main/skills/software/pg-migration-lock-audit/SKILL.md"
  },
  {
   "name": "rate-limit-token-bucket",
