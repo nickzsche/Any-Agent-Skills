@@ -1,0 +1,17 @@
+/* buttons */
+.btn:focus {
+  outline: none;
+}
+
+.btn-primary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.5);
+}
+
+.link:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.legacy-button {
+  outline: none;
+}

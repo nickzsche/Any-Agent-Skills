@@ -1,0 +1,4 @@
+criterion,weight,max_points,score
+accuracy,40,10,8
+clarity,30,10,9
+speed,30,10,6
