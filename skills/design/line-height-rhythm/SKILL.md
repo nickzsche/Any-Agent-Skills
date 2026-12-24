@@ -21,6 +21,15 @@ skill for those.
 - `--baseline` grid unit in px (default 8).
 - Optional `--json`.
 
+## Steps
+
+1. List the font sizes in your type scale.
+2. Run `python3 scripts/line_height.py --font ...` for each.
+3. Copy the snapped `line-height` values into the stylesheet; keep margins and
+   paddings as multiples of the same baseline so blocks line up.
+4. If a size lands on an awkward ratio (<1.2 or >1.7), nudge the font size by
+   1 px rather than breaking the grid.
+
 ## Expected output
 
 Per font size: snapped line-height in px, the resulting unitless ratio and the
