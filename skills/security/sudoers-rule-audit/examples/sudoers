@@ -1,0 +1,21 @@
+# Sample sudoers for the audit demo. Lines are numbered for the write-up.
+Defaults	env_reset
+Defaults	mail_badpass
+Cmnd_Alias	APP = /usr/bin/systemctl restart app, /usr/bin/journalctl -u app
+User_Alias	OPS = alice, bob
+
+# OPS may restart the app, with a password.
+OPS	ALL=(root) APP
+
+# bob got a "quick edit" rule from a ticket
+bob	ALL=(root) NOPASSWD: /usr/bin/vim /etc/hosts
+
+# a deploy user that must not be prompted
+deploy	ALL=(root) NOPASSWD: SETENV: /opt/deploy/bin/run.sh
+
+# dan: two rules, the second one is broader
+dan	ALL=(root) /usr/bin/systemctl restart app
+dan	ALL=(root) ALL
+
+# contractor, restricted to "system tools"
+eve	ALL=(root) /usr/bin/*
