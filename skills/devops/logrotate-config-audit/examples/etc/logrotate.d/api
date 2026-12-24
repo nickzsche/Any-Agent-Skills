@@ -1,0 +1,7 @@
+# the API opens its log once at start-up and never reopens it
+/srv/api/log/access.log {
+    size 100M
+    daily
+    rotate 14    # two weeks
+    compress
+}

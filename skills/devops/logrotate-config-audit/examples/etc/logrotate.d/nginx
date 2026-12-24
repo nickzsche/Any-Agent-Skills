@@ -1,0 +1,11 @@
+compress
+/var/log/nginx/*.log {
+    daily
+    maxsize 500M
+    rotate 30
+    delaycompress
+    missingok
+    postrotate
+        kill -USR1 $(cat /run/nginx.pid)
+    endscript
+}

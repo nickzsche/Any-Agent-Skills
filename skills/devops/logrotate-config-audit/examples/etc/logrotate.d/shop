@@ -1,0 +1,10 @@
+/var/log/nginx/shop.log {
+    hourly
+    rotate 48
+    copytruncate
+}
+/var/log/shop/worker.log* {
+    size 10M
+    rotate 5
+    copytruncate
+}
