@@ -31,13 +31,25 @@ def step(d: dt.date, freq: str) -> dt.date:
         return d + dt.timedelta(days=1)
     if freq == "week":
         return d + dt.timedelta(days=7)
-    if freq == "month":
-        y, m = divmod(d.month, 12)
-        y += d.year + m // 12
-        m = m % 12 + 1
-        import calendar
-        return dt.date(y, m, min(d.day, calendar.monthrange(y, m)[1]))
-    raise ValueError(f"unknown freq {freq}")
+    raise ValueError(f"month steps are anchored on the first date; use expected_dates()")
+
+
+def expected_dates(first: dt.date, last: dt.date, freq: str) -> list[dt.date]:
+    """Expected dates from first to last inclusive; month steps keep first.day as the anchor."""
+    if freq != "month":
+        out, cur = [], first
+        while cur <= last:
+            out.append(cur)
+            cur = step(cur, freq)
+        return out
+    import calendar
+    out = []
+    n = (last.year * 12 + last.month) - (first.year * 12 + first.month)
+    for k in range(n + 1):
+        y, m = divmod(first.year * 12 + (first.month - 1) + k, 12)
+        m += 1
+        out.append(dt.date(y, m, min(first.day, calendar.monthrange(y, m)[1])))
+    return out
 
 
 def analyse(rows: list[str], column: str, freq: str) -> dict:
@@ -52,13 +64,7 @@ def analyse(rows: list[str], column: str, freq: str) -> dict:
     if not counts:
         return {"dates": 0, "gaps": [], "duplicates": [], "unparsed": bad, "first": None, "last": None}
     first, last = min(counts), max(counts)
-    expected, gaps = [], []
-    cur = first
-    while cur <= last:
-        expected.append(cur)
-        if cur not in counts:
-            gaps.append(cur.isoformat())
-        cur = step(cur, freq)
+    gaps = [d.isoformat() for d in expected_dates(first, last, freq) if d not in counts]
     dups = sorted(d.isoformat() for d, n in counts.items() if n > 1)
     return {
         "column": column,
@@ -88,7 +94,12 @@ def main() -> int:
         assert res["duplicates"] == ["2026-01-02"], res
         assert res["unparsed"] == ["nope"], res
         assert analyse(["2026-01-31"], "d", "month")["gaps"] == []
-        assert analyse(["2026-01-31", "2026-02-28", "2026-03-28"], "d", "month")["gaps"] == [], "month rollover"
+        # month steps anchor on the first date's day: 31 -> 28 (clamped) -> 31 -> 30, no drift
+        assert analyse(["2026-01-31", "2026-02-28", "2026-03-31", "2026-04-30"], "d", "month")["gaps"] == [], \
+            "month drift: 01-31, 02-28, 03-31, 04-30 must yield 0 gaps"
+        assert analyse(["2026-01-31", "2026-03-31"], "d", "month")["gaps"] == ["2026-02-28"], "feb clamp"
+        assert analyse(["2026-01-15", "2026-03-15"], "d", "month")["gaps"] == ["2026-02-15"]
+        assert analyse(["2025-12-31", "2026-01-31", "2026-02-28", "2026-03-31"], "d", "month")["gaps"] == [], "year rollover"
         assert analyse(["2026-01-01", "2026-01-15"], "d", "week")["gaps"] == ["2026-01-08"], "week gaps"
         print("self-test ok")
         return 0

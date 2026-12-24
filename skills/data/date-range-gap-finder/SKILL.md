@@ -67,9 +67,9 @@ Five distinct dates span six calendar days, so 2026-12-04 is missing; the
 - **Column name wrong**: exits 2 and prints the header columns it found.
 - **Empty series or all unparseable**: `dates 0`, and `first`/`last` are null in
   JSON; the script then treats every value as unparsed.
-- **Month-end anchors**: a series starting 2026-01-31 expects 2026-02-28,
-  2026-03-28, not 2026-03-31. Re-anchor on day 1 if your reporting does not
-  follow that rule.
+- **Month-end anchors**: a series starting 2026-01-31 expects 2026-02-28 and
+  2026-03-31 (the first date's day, clamped to each month's length). If your reporting
+  actually lands on the 28th every month, re-anchor or use the `day` frequency.
 - **Irregular cadence** (weekdays only, every 4 weeks): the tool will report
   false gaps; switch frequency or filter the CSV to the expected dates first.
 - **Mixed formats in one column** are accepted per row, but `DD.MM.YYYY` can be
