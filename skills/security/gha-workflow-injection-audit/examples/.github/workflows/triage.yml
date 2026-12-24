@@ -1,0 +1,23 @@
+name: Triage
+on:
+  issue_comment:
+    types: [created]
+  pull_request_target:
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: npm ci && npm test
+      - name: Log
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          echo "PR: ${{ github.event.pull_request.title }}"
+          echo "PR: ${{ env.TITLE }}"
+          echo "PR: $TITLE"
+          echo "Number: ${{ github.event.pull_request.number }}"
+      - uses: some-org/label-bot@v2
